@@ -6,7 +6,7 @@
 const APP = 'PLEX arctic';
 /* PLEX:arctic wordmark (Archivo Expanded Black + Orbitron), outlined so it needs no font. */
 const LOGO = '<svg class="logo" viewBox="-4.6 30.6 549.5 86.1" role="img" aria-label="PLEX:arctic"><path fill="currentColor" d="M8.2 112.0V34.9H70.2Q77.8 34.9 83.6 38.3Q89.4 41.7 92.7 47.8Q95.9 53.9 95.9 61.9Q95.9 70.1 92.6 76.2Q89.3 82.4 83.5 85.7Q77.7 89.1 70.2 89.1H35.9V112.0ZM35.9 70.0H62.4Q66.7 70.0 68.8 67.9Q70.8 65.9 70.8 62.0Q70.8 59.3 69.9 57.6Q68.9 55.8 67.1 54.9Q65.2 54.0 62.4 54.0H35.9ZM102.9 112.0V34.9H130.5V90.8H180.5V112.0ZM188.7 112.0V34.9H271.0V54.0H216.4V64.0H263.5V82.2H216.4V92.8H271.9V112.0ZM275.8 112.0 312.5 72.2 279.2 34.9H314.9L330.0 53.1H330.9L347.0 34.9H379.7L346.1 71.1L382.8 112.0H347.2L328.8 90.2H327.8L308.7 112.0Z"/><path class="logo-colon" d="M396.5 112.0V107.0H401.4V112.0ZM396.5 94.8V89.8H401.4V94.8Z"/><path fill="currentColor" d="M421.7 112.0Q420.4 112.0 419.2 111.3Q418.1 110.6 417.5 109.5Q416.8 108.4 416.8 107.0V98.9H435.1V95.0Q435.1 94.6 434.8 94.3Q434.5 94.0 434.2 94.0H416.8V89.9H434.3Q435.6 89.9 436.8 90.6Q437.9 91.2 438.6 92.4Q439.2 93.5 439.2 94.9V112.0ZM421.9 107.8H435.1V102.7H420.9V106.9Q420.9 107.3 421.2 107.6Q421.5 107.8 421.9 107.8ZM443.4 112.0V94.9Q443.4 93.5 444.1 92.4Q444.8 91.3 445.9 90.6Q447.0 89.9 448.4 89.9H460.7V94.0H448.5Q448.1 94.0 447.8 94.3Q447.5 94.6 447.5 95.0V112.0ZM468.7 112.0Q467.4 112.0 466.3 111.3Q465.2 110.6 464.5 109.5Q463.8 108.4 463.8 107.0V94.9Q463.8 93.5 464.5 92.4Q465.2 91.3 466.3 90.6Q467.4 89.9 468.7 89.9H486.1V94.0H468.9Q468.5 94.0 468.2 94.3Q467.9 94.6 467.9 95.0V106.9Q467.9 107.3 468.2 107.6Q468.5 107.8 468.9 107.8H486.2V112.0ZM495.0 112.0Q493.6 112.0 492.5 111.3Q491.4 110.6 490.7 109.5Q490.1 108.4 490.1 107.0V83.0H494.2V89.9H503.2V94.0H494.2V106.9Q494.2 107.3 494.4 107.6Q494.7 107.8 495.1 107.8H503.2V112.0ZM507.0 112.0V89.9H511.2V112.0ZM507.0 86.8V82.7H511.2V86.8ZM520.7 112.0Q519.3 112.0 518.2 111.3Q517.1 110.6 516.4 109.5Q515.7 108.4 515.7 107.0V94.9Q515.7 93.5 516.4 92.4Q517.1 91.3 518.2 90.6Q519.3 89.9 520.7 89.9H538.1V94.0H520.8Q520.4 94.0 520.1 94.3Q519.9 94.6 519.9 95.0V106.9Q519.9 107.3 520.1 107.6Q520.4 107.8 520.8 107.8H538.2V112.0Z"/></svg>';
-const VERSION = '0.80.1';
+const VERSION = '0.81.0';
 
 /* ---------- storage and settings ---------- */
 const store = {
@@ -620,6 +620,7 @@ function setFocus(el, instant) {
   if (el.tagName === 'INPUT' && !el.hasAttribute('data-okfocus')) el.focus(); else if (document.activeElement && document.activeElement.tagName === 'INPUT') document.activeElement.blur();
   scrollToFocus(el, instant);
   if (el.dataset.onfocus && acts.has(el.dataset.onfocus)) acts.get(el.dataset.onfocus)(el);
+  if (homeFocusHook) homeFocusHook(el);
 }
 function visible(el) {
   const r = el.getBoundingClientRect();
@@ -948,7 +949,20 @@ function applyTheme() {
 }
 function setBg(x) { S.bg = x; store.set(userKey('bg'), x); applyTheme(); }
 function presetOn(p) { return S.theme === p[2] && (S.bg || 'match') === p[3] && S.accent === p[4]; }
-function homeLayout() { return store.get(userKey('homeLayout'), 'classic') === 'upnext' ? 'upnext' : 'classic'; }
+const HOME_LAYOUTS = [['classic', 'layClassic'], ['upnext', 'upNext'], ['backdrop', 'layBackdrop'], ['side', 'laySide'], ['tiles', 'layTiles'], ['wall', 'layWall'], ['minimal', 'layMinimal'], ['minimalrow', 'layMinimalRow']];
+function homeLayout() { const x = store.get(userKey('homeLayout'), 'classic'); return HOME_LAYOUTS.some((l) => l[0] === x) ? x : 'classic'; }
+function setHomeLayout(x) { store.set(userKey('homeLayout'), x); }
+/* layouts with the artwork behind the whole page: keep that picture in step with the banner (or with a poster being looked at) */
+function syncBackdrop(url) {
+  const im = $('.homebd img', viewEl);
+  if (!im) return;
+  const scr = $('.screen', viewEl);
+  if (!url && scr && scr.classList.contains('peeking')) return;
+  const hero = $('#spothero > img', viewEl);
+  const src = url || (hero && hero.getAttribute('src'));
+  if (src && im.getAttribute('src') !== src) im.src = src;
+}
+let homeFocusHook = null;
 /* The Look menu on Home: ready-made looks previewed live while you move, the Home layout, and a way on to Settings.
    OK keeps a look; Back (or moving off the looks) puts the old one back. */
 function lookMenu() {
@@ -960,16 +974,18 @@ function lookMenu() {
     return '<span class="looksw" aria-hidden="true" style="background: ' + bg + '"><i style="background: ' + (p[2] === 'light' ? '#18181A' : '#F1F1EC') + '"></i><span><i style="background: ' + c1 + '"></i><i style="background: ' + c2 + '"></i><i style="background: ' + sf + '"></i></span></span>'; };
   const cur = PRESETS.find(presetOn);
   const lay = homeLayout();
-  const setLay = (x) => { store.set(userKey('homeLayout'), x); closeModal(true); current.focusKey = 'nav-look'; rerun(); };
   const el = openModal(sheetHeader(t('lookTitle'), S.user ? t('lookFor', { n: S.user.title }) : '') + '<div class="optlist">' +
     (cur ? '' : '<div class="subrow lookrow f" data-key="lk-now" data-onfocus="' + A(restore) + '" data-act="' + A(() => closeModal()) + '"><span class="chk">' + ICON.check + '</span><span class="lang">' + esc(t('lookCurrent')) + '</span></div>') +
     PRESETS.map((p) => '<div class="subrow lookrow f" data-key="lk-' + p[0] + '" data-onfocus="' + A(() => show(p)) + '" data-act="' + A(() => { kept = true; S.seasonAccent = false; store.set(userKey('seasonAccent'), false); applyPreset(p); closeModal(); }) + '">' +
       '<span class="chk">' + (cur === p ? ICON.check : '') + '</span>' + sw(p) + '<span class="lang">' + esc(t(p[1])) + '</span></div>').join('') + '</div>' +
-    '<div class="lookfoot"><div class="looklay"><span class="label">' + esc(t('lookLayout')) + '</span><div class="seg">' +
-    [['classic', 'layClassic'], ['upnext', 'upNext']].map((x) => '<button type="button" class="f' + (lay === x[0] ? ' on' : '') + '" data-key="ly-' + x[0] + '" data-onfocus="' + A(restore) + '" data-act="' + A(() => setLay(x[0])) + '">' + esc(t(x[1])) + '</button>').join('') + '</div></div>' +
+    '<div class="lookfoot"><div class="subrow f" data-key="lk-lay" data-onfocus="' + A(restore) + '" data-act="' + A(() => layoutMenu()) + '"><span class="chk">' + ICON.grid + '</span><span class="lang">' + esc(t('lookLayout')) + '</span><span class="tags"><span class="tag">' + esc(t((HOME_LAYOUTS.find((l) => l[0] === lay) || HOME_LAYOUTS[0])[1])) + '</span></span></div>' +
     '<div class="subrow f" data-key="lk-more" data-onfocus="' + A(restore) + '" data-act="' + A(() => { closeModal(true); setCat = 'look'; go(viewSettings); }) + '"><span class="chk">' + ICON.sliders + '</span><span class="lang">' + esc(t('lookMore')) + '</span><span class="tags">' + (ICON.chev || '') + '</span></div>' +
     '<p class="sheettext small">' + esc(t('lookHint') + (was.season && seasonalAccent(new Date()) ? ' ' + t('lookSeason') : '')) + '</p></div>', cur ? 'lk-' + cur[0] : 'lk-now');
   if (el) { el.classList.add('looksheet'); el._onclose = () => { if (!kept) restore(); }; }
+}
+function layoutMenu() {
+  const lay = homeLayout();
+  openModal(sheetHeader(t('lookLayout'), '') + '<div class="optlist">' + HOME_LAYOUTS.map((l) => optionRow('ly-' + l[0], t(l[1]), [], lay === l[0], A(() => { setHomeLayout(l[0]); closeModal(true); current.focusKey = 'nav-look'; rerun(); }), t(l[1] + 'Note'))).join('') + '</div>', 'ly-' + lay);
 }
 function applyPreset(p) {
   S.theme = p[2]; store.set(userKey('theme'), p[2]);
@@ -1201,6 +1217,7 @@ function viewSettings() {
     (typeof osSettingsHTML === 'function' ? row(t('osTitle'), osSettingsHTML()) : '') },
     { id: 'look', label: 'setLook', html: () =>
     row(t('lookPresets'), '<div class="seg wrap">' + PRESETS.map((p) => '<button type="button" class="f' + (presetOn(p) ? ' on' : '') + '" data-key="pre-' + p[0] + '" data-act="' + A(() => { applyPreset(p); rerun(); }) + '">' + accentSwatch(p[4]) + esc(t(p[1])) + '</button>').join('') + '</div>', t('lookPresetsNote')) +
+    row(t('lookLayout'), '<div class="seg wrap">' + HOME_LAYOUTS.map((l) => '<button type="button" class="f' + (homeLayout() === l[0] ? ' on' : '') + '" data-key="hl-' + l[0] + '" data-act="' + A(() => { setHomeLayout(l[0]); rerun(); }) + '">' + esc(t(l[1])) + '</button>').join('') + '</div>') +
     row(t('theme'), '<div class="seg">' + THEMES.map((x) => '<button type="button" class="f' + (S.theme === x[0] ? ' on' : '') + '" data-key="th-' + x[0] + '" data-act="' + A(() => { setTheme(x[0]); rerun(); }) + '">' + esc(t(x[1])) + '</button>').join('') + '</div>' + (S.theme === 'auto' ? '<span class="sval">' + esc(autoNote()) + '</span>' : '')) +
     row(t('bgRow'), '<div class="seg wrap">' + BGS.map((x) => '<button type="button" class="f' + ((S.bg || 'match') === x[0] ? ' on' : '') + '" data-key="bg-' + x[0] + '" data-act="' + A(() => { setBg(x[0]); rerun(); }) + '">' + bgSwatch(x[0]) + esc(t(x[1])) + '</button>').join('') + '</div>', t('bgRowNote')) +
     row(t('accent'), '<div class="seg wrap">' + ACCENTS.map((x) => '<button type="button" class="f' + (S.accent === x[0] ? ' on' : '') + '" data-key="ac-' + x[0] + '" data-act="' + A(() => { setAccent(x[0]); rerun(); }) + '">' + accentSwatch(x[0]) + esc(t(x[1])) + '</button>').join('') + '</div>') +
@@ -1804,12 +1821,12 @@ function homeTop(d) {
     (d.movieSec ? nav('nav-movies', esc(t('movies')), () => go(viewLibrary, [d.movieSec])) : '') +
     (d.showSec ? nav('nav-shows', esc(t('shows')), () => go(viewLibrary, [d.showSec])) : '') +
     (d.showSec ? nav('nav-cal', esc(t('calendarNav')), () => go(viewCalendar)) : '') +
-    ((d.movieSec || d.showSec) ? '<button type="button" class="navbtn icon f" data-key="nav-search" aria-label="' + esc(t('search')) + '" data-act="' + A(() => go(viewLibrary, [{ key: 'all', type: 'all', title: t('searchAllTitle') }, null, { search: true }])) + '">' + ICON.search + '</button>' : '') +
+    ((d.movieSec || d.showSec) ? '<button type="button" class="navbtn icon f" data-key="nav-search" aria-label="' + esc(t('search')) + '" data-act="' + A(() => go(viewLibrary, [{ key: 'all', type: 'all', title: t('searchAllTitle') }, null, { search: true }])) + '">' + ICON.search + '<span class="nlbl">' + esc(t('search')) + '</span></button>' : '') +
     '</nav>' +
     '<div class="hright">' +
     '<button type="button" class="wtbadge" hidden data-act="' + A(() => wtPanel()) + '"></button>' +
-    '<button type="button" class="navbtn icon f" data-key="nav-look" aria-label="' + esc(t('lookTitle')) + '" data-act="' + A(() => lookMenu()) + '">' + LOOK_ICON + '</button>' +
-    '<button type="button" class="navbtn icon f" data-key="nav-settings" aria-label="' + esc(t('settings')) + '" data-act="' + A(() => go(viewSettings)) + '">' + ICON.sliders + '</button>' +
+    '<button type="button" class="navbtn icon f" data-key="nav-look" aria-label="' + esc(t('lookTitle')) + '" data-act="' + A(() => lookMenu()) + '">' + LOOK_ICON + '<span class="nlbl">' + esc(t('lookTitle')) + '</span></button>' +
+    '<button type="button" class="navbtn icon f" data-key="nav-settings" aria-label="' + esc(t('settings')) + '" data-act="' + A(() => go(viewSettings)) + '">' + ICON.sliders + '<span class="nlbl">' + esc(t('settings')) + '</span></button>' +
     '<button type="button" class="userbtn f" data-key="nav-user" data-act="' + A(() => go(viewUsers)) + '"><span class="av">' + esc(String(name).charAt(0).toUpperCase()) + '</span>' + esc(name) + '</button>' +
     clockHTML(false, 'margin-left: 16px') + '</div></div>';
 }
@@ -2038,7 +2055,7 @@ function spotHeroHTML(d) {
           /* out of the spotlight: the next one takes its place, the rest of the page stays as it is */
           x.heroes.splice(spot.idx % heroes.length, 1); tasteMark(it, -1, { quiet: true });
           const hero = $('#spothero', viewEl);
-          if (hero) { hero.outerHTML = spotHeroHTML(d); const b = $('[data-key="sp-no"]', viewEl) || $('[data-key="sp-play"]', viewEl); if (b) setFocus(b, true); }
+          if (hero) { hero.outerHTML = spotHeroHTML(d); syncBackdrop(); const b = $('[data-key="sp-no"]', viewEl) || $('[data-key="sp-play"]', viewEl); if (b) setFocus(b, true); }
         }) + '">' + ICON.thumbDown + '</button>';
     })() : '') +
     (heroes.length > 1 ? '<button type="button" class="btn ghostbtn icon f" data-key="sp-next" aria-label="' + esc(t('nextSpot')) + '" data-act="' + A(() => { spot.idx++; current.focusKey = 'sp-next'; drawHome(d); }) + '">' + ICON.next + '</button>' : '') +
@@ -2078,7 +2095,50 @@ function updateWeek() {
 }
 function drawSpotlight(d, topHTML, extra) {
   const x = d.spot;
-  const upnext = homeLayout() === 'upnext' && d.deckAll.length > 0;
+  const lay = homeLayout();
+  const upnext = lay === 'upnext' && d.deckAll.length > 0;
+  const fullArt = lay === 'backdrop' || lay === 'minimal' || lay === 'minimalrow';
+  const nTiles = lay === 'tiles' ? Math.min(3, d.deckAll.length) : 0;
+  const sub = (it) => [it.type === 'episode' ? epCode(it) : t('movieOne'), it.viewOffset ? leftText(it) : t('upNext')].join(' · ');
+  /* "Tiles": the first three to continue as tiles beside the banner */
+  const tileHTML = d.deckAll.slice(0, nTiles).map((it, i) => {
+    const ep = it.type === 'episode';
+    const src = imgURL(ep ? (it.grandparentArt || it.thumb) : (it.art || it.thumb), 800, 450);
+    const pct = progress(it);
+    return '<div class="btile f bt' + nTiles + '-' + i + '" data-key="bt-' + i + '" data-act="' + A(() => openItem(it)) + '" data-ctx="' + A(() => itemMenu(it)) + '">' + (src ? '<img loading="lazy" src="' + esc(src) + '" alt="">' : '') +
+      '<div class="fade"></div><div class="in"><span class="t">' + esc(itemTitle(it)) + '</span><span class="s">' + esc(sub(it)) + '</span>' + (pct ? '<div class="bar"><i style="width: ' + pct + '%"></i></div>' : '') + '</div></div>';
+  }).join('');
+  /* "Minimal with a poster row": posters only; looking at one shows its artwork and title behind */
+  const peek = (it) => {
+    const scr = $('.screen', viewEl), box = $('.peekinfo', viewEl);
+    if (!scr || !box) return;
+    const ep = it.type === 'episode';
+    box.innerHTML = '<span class="eyebrow">' + esc(t('continue')) + '</span><h2>' + esc(ep ? it.grandparentTitle : it.title) + '</h2><div class="smeta"><span>' + esc([ep ? epCode(it) + (it.title ? ' · ' + it.title : '') : it.year, it.viewOffset ? leftText(it) : durText(it.duration)].filter(Boolean).join(' · ')) + '</span></div>';
+    scr.classList.add('peeking');
+    const art = ep ? (it.grandparentArt || it.art) : it.art;
+    if (art) syncBackdrop(imgURL(art, 1600, 900));
+  };
+  const posterRow = lay === 'minimalrow' && d.deckAll.length ? '<div class="mrow"><h2>' + esc(t('continue')) + '</h2><div class="hrow mposters hide-scroll">' + d.deckAll.slice(0, 20).map((it, i) => {
+    const th = it.type === 'episode' ? (it.grandparentThumb || it.parentThumb || it.thumb) : it.thumb;
+    return '<div class="card f" data-key="mp-' + i + '" data-onfocus="' + A(() => peek(it)) + '" data-act="' + A(() => openItem(it)) + '" data-ctx="' + A(() => itemMenu(it)) + '">' + (th ? '<img class="img" loading="lazy" src="' + esc(imgURL(th, 300, 450)) + '" alt="">' : '<div class="img"></div>') + '</div>';
+  }).join('') + '</div></div>' : '';
+  homeFocusHook = lay === 'minimalrow' ? (el) => {
+    const scr = $('.screen.lay-minimalrow', viewEl);
+    if (!scr) { homeFocusHook = null; return; }
+    if (scr.classList.contains('peeking') && !el.closest('.mposters') && !el.closest('.modal')) { scr.classList.remove('peeking'); syncBackdrop(); }
+  } : null;
+  /* "Poster wall": what was added lately, films and shows mixed, as one row of posters */
+  const wallItems = [];
+  if (lay === 'wall') for (let i = 0; i < 12 && wallItems.length < 20; i++) { if (d.raMAll[i]) wallItems.push(d.raMAll[i]); if (d.raSAll[i]) wallItems.push(d.raSAll[i]); }
+  const wallRow = wallItems.length ? '<section class="hub"><div class="hubhead"><h2>' + esc(t('layRecent')) + '</h2></div><div class="hrow wallrow hide-scroll">' + wallItems.map((it, i) => {
+    const show = it.type === 'season' || it.type === 'episode';
+    const th = it.type === 'episode' ? (it.grandparentThumb || it.thumb) : it.type === 'season' ? (it.parentThumb || it.thumb) : it.thumb;
+    const title = it.type === 'episode' ? it.grandparentTitle : it.type === 'season' ? it.parentTitle : it.title;
+    return '<div class="card f" data-key="ra-' + i + '" data-act="' + A(() => openItem(it)) + '" data-ctx="' + A(() => itemMenu(it)) + '">' + (th ? '<img class="img" loading="lazy" src="' + esc(imgURL(th, 300, 450)) + '" alt="">' : '<div class="img"></div>') +
+      '<span class="t">' + esc(title || '') + '</span><span class="s">' + esc(show ? (it.type === 'season' ? it.title : epCode(it)) : (it.year || '')) + '</span></div>';
+  }).join('') + '</div></section>' : '';
+  const hour = new Date().getHours();
+  const hello = lay === 'side' ? '<div class="sidehello">' + esc(t(hour < 5 ? 'greetEvening' : hour < 12 ? 'greetMorning' : hour < 18 ? 'greetDay' : 'greetEvening', { n: (S.user && S.user.title) || (S.account && S.account.title) || '' }).replace(/,\s*$/, '')) + '</div>' : '';
   /* "Up next" layout: the first three to continue sit beside the banner; the row below carries on from the fourth */
   const nextHTML = upnext ? '<aside class="upnextp"><h2>' + esc(t('upNext')) + '</h2>' + d.deckAll.slice(0, 3).map((it, i) => {
     const ep = it.type === 'episode';
@@ -2089,7 +2149,7 @@ function drawSpotlight(d, topHTML, extra) {
       '<div class="tx"><span class="t">' + esc(itemTitle(it)) + '</span><span class="s">' + esc([ep ? epCode(it) : t('movieOne'), it.viewOffset ? leftText(it) : t('upNext')].join(' · ')) + '</span>' +
       (pct ? '<div class="bar"><i style="width: ' + pct + '%"></i></div>' : '') + '</div></div>';
   }).join('') + '</aside>' : '';
-  const contItems = d.deckAll.slice(upnext ? 3 : 0, 20).map((it, i) => {
+  const contItems = (lay === 'minimal' || lay === 'minimalrow' ? [] : d.deckAll.slice(upnext ? 3 : nTiles, 20)).map((it, i) => {
     const ep = it.type === 'episode';
     const src = imgURL(ep ? (it.thumb || it.grandparentArt) : (it.art || it.thumb), 640, 360);
     const pct = progress(it);
@@ -2175,15 +2235,26 @@ function drawSpotlight(d, topHTML, extra) {
   } else if (!x) {
     rows += '<section class="hub"><div class="empty">' + esc(t('loading')) + '</div></section>';
   }
-  render('<div class="screen">' + topHTML +
-    '<div class="scroll hide-scroll homescroll"><div class="spottop' + (upnext ? ' withnext' : '') + '">' + spotHeroHTML(d) + nextHTML + '</div>' +
+  const bare = lay === 'minimal' || lay === 'minimalrow';
+  const tile = (key, label, note, act) => '<button type="button" class="head-tile f" data-key="' + key + '" data-act="' + A(act) + '"><div class="in"><b>' + esc(label) + '</b><span>' + esc(note) + ICON.next + '</span></div></button>';
+  const libTiles = head(d.movieSec, d.artM, t('allMovies'), d.nM) + head(d.showSec, d.artS, t('allShows'), d.nS);
+  const topBlock = lay === 'tiles'
+    ? '<div class="bento n' + nTiles + '"><div class="spottop">' + spotHeroHTML(d) + '</div>' + tileHTML + '<div class="bentolibs">' + libTiles +
+      (d.showSec ? tile('bt-cal', t('calendarNav'), t('browse'), () => go(viewCalendar)) : '') +
+      ((d.movieSec || d.showSec) ? tile('bt-search', t('search'), t('browse'), () => go(viewLibrary, [{ key: 'all', type: 'all', title: t('searchAllTitle') }, null, { search: true }])) : '') + '</div></div>'
+    : hello + '<div class="spottop' + (upnext ? ' withnext' : '') + '">' + spotHeroHTML(d) + nextHTML + (lay === 'minimalrow' ? '<div class="peekinfo"></div>' : '') + '</div>';
+  render('<div class="screen lay-' + lay + '">' + (fullArt ? '<div class="homebd"><img alt=""><div class="bdfade"></div></div>' : '') + topHTML +
+    '<div class="scroll hide-scroll homescroll">' + topBlock +
+    (bare ? posterRow :
     (contItems ? '<section class="hub"><div class="hubhead"><h2>' + esc(t('continue')) + '</h2></div><div class="hrow controw hide-scroll">' + contItems + '</div></section>' : '') +
+    wallRow +
     topRows +
     '<div id="nowplaying"></div>' +
     '<div class="hub">' + weekHTML() + '</div>' +
-    '<div class="spotlibs">' + head(d.movieSec, d.artM, t('allMovies'), d.nM) + head(d.showSec, d.artS, t('allShows'), d.nS) + '</div>' +
+    (lay === 'tiles' ? '' : '<div class="spotlibs">' + libTiles + '</div>') +
     '<div id="topweek"></div>' +
-    rows + extra + '</div></div>');
+    rows + extra) + '</div></div>');
+  syncBackdrop();
   initFocus(current.focusKey || (x ? 'sp-play' : 'nav-home'));
   fillHomeStats();
 }
@@ -2390,7 +2461,7 @@ function spotTick(d, seq) {
     const anchor = focused && document.contains(focused) ? focused : null;
     const y0 = anchor ? anchor.getBoundingClientRect().top : 0;
     const sc = $('.homescroll', viewEl) || $('.scroll', viewEl);
-    hero.outerHTML = spotHeroHTML(d);
+    hero.outerHTML = spotHeroHTML(d); syncBackdrop();
     if (anchor && sc && document.contains(anchor)) sc.scrollTop += anchor.getBoundingClientRect().top - y0;
     fillHero(d);
   }, 15000);
@@ -2408,7 +2479,7 @@ async function fillHero(d) {
     const el = $('#spothero');
     if (!el || S.homeMode !== 'spotlight') return;
     const k = focused && el.contains(focused) ? focused.dataset.key : null;
-    el.outerHTML = spotHeroHTML(d);
+    el.outerHTML = spotHeroHTML(d); syncBackdrop();
     if (k) initFocus(k, $('#spothero'));
   } catch (e) { /* keep the banner without subtitles */ }
 }
