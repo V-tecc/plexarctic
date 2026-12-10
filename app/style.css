@@ -2020,17 +2020,18 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 .lay-backdrop .spotin { padding-left: 0; }
 
 /* Minimal: the menu is a bar along the bottom, the banner text sits top-left */
-.screen.lay-minimal, .screen.lay-minimalrow { padding-bottom: 160px; }
+.screen.lay-minimal, .screen.lay-minimalrow { padding-bottom: 136px; }
 .lay-minimal .homebd .bdfade { background: linear-gradient(90deg, rgba(var(--bg-rgb),0.95) 0%, rgba(var(--bg-rgb),0.8) 30%, rgba(var(--bg-rgb),0.3) 56%, rgba(var(--bg-rgb),0) 74%), linear-gradient(0deg, rgba(var(--bg-rgb),0.92) 0%, rgba(var(--bg-rgb),0.7) 28%, rgba(var(--bg-rgb),0) 52%); }
 .lay-minimalrow .homebd .bdfade { background: linear-gradient(90deg, rgba(var(--bg-rgb),0.95) 0%, rgba(var(--bg-rgb),0.8) 30%, rgba(var(--bg-rgb),0.3) 56%, rgba(var(--bg-rgb),0) 74%), linear-gradient(0deg, rgba(var(--bg-rgb),0.95) 0%, rgba(var(--bg-rgb),0.85) 44%, rgba(var(--bg-rgb),0) 72%); }
-.screen.lay-minimal > .hometop, .screen.lay-minimalrow > .hometop { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 160px; box-sizing: border-box; padding: 0 120px 41px; align-items: flex-end; gap: 8px; background: rgba(var(--bg-rgb),0.82); border-top: 1px solid var(--line); }
+.screen.lay-minimal > .hometop, .screen.lay-minimalrow > .hometop { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 136px; box-sizing: border-box; padding: 0 120px 30px; align-items: flex-end; gap: 8px; background: rgba(var(--bg-rgb),0.82); border-top: 1px solid var(--line); }
 .lay-minimal .hlogo, .lay-minimalrow .hlogo { display: none; }
 .lay-minimal .hright, .lay-minimalrow .hright { align-items: flex-end; gap: 8px; }
 .lay-minimal .userbtn, .lay-minimalrow .userbtn { background: transparent; }
 .lay-minimal .hometop .clock, .lay-minimalrow .hometop .clock { margin-left: 28px !important; }
 .lay-minimal .scroll, .lay-minimalrow .scroll { padding-bottom: 0; overflow: hidden; }
-.lay-minimal .spottop { height: 824px; }
-.lay-minimalrow .spottop { position: relative; height: 470px; }
+.lay-minimal .spottop { height: 848px; }
+.lay-minimalrow .scroll { display: flex; flex-direction: column; }
+.lay-minimalrow .spottop { position: relative; flex: 1 1 auto; min-height: 0; height: auto; }
 .lay-minimal .spotin, .lay-minimalrow .spotin { justify-content: flex-start; padding: 40px 0 0 24px; }
 .lay-minimal .spotin p, .lay-minimalrow .spotin p { display: -webkit-box; }
 .lay-minimal .spothero .pager, .lay-minimalrow .spothero .pager { display: none; }
@@ -2040,7 +2041,7 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 .peekinfo .smeta { font-size: 24px; color: var(--text3); }
 .screen.peeking .peekinfo { display: flex; }
 .screen.peeking #spothero .spotin { visibility: hidden; }
-.mrow { margin-top: 18px; padding-left: 24px; display: flex; flex-direction: column; gap: 0; }
+.mrow { flex: 0 0 auto; margin-top: 18px; margin-bottom: 14px; padding-left: 24px; display: flex; flex-direction: column; gap: 0; }
 .mrow h2 { margin: 0; font-size: 26px; font-weight: var(--w700); line-height: 32px; }
 .hrow.mposters { margin-top: 0; gap: 20px; }
 .hrow.mposters > .card { flex: 0 0 calc((100% - 180px) / 10); min-width: 0; }
@@ -2120,11 +2121,9 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 .lay-minimal .hometop .navbtn::after, .lay-minimalrow .hometop .navbtn::after, .lay-minimal .hometop .userbtn::after, .lay-minimalrow .hometop .userbtn::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: -14px; height: 4px; background: transparent; }
 .lay-minimal .hometop .navbtn.icon::after, .lay-minimalrow .hometop .navbtn.icon::after { bottom: -18px; }
 .lay-minimal .hometop .navbtn.on, .lay-minimalrow .hometop .navbtn.on { color: var(--fg); }
-.lay-minimal .hometop .navbtn.on::after, .lay-minimalrow .hometop .navbtn.on::after { background: var(--focus); }
 .lay-minimal .hometop .navbtn.focus, .lay-minimalrow .hometop .navbtn.focus, .lay-minimal .hometop .userbtn.focus, .lay-minimalrow .hometop .userbtn.focus { color: var(--fg); background: transparent; box-shadow: none; transform: none; }
-.lay-minimal .hometop .navbtn.focus::after, .lay-minimalrow .hometop .navbtn.focus::after, .lay-minimal .hometop .userbtn.focus::after, .lay-minimalrow .hometop .userbtn.focus::after { background: var(--fg); height: 6px; bottom: -15px; }
+.lay-minimal .hometop .navbtn.focus::after, .lay-minimalrow .hometop .navbtn.focus::after, .lay-minimal .hometop .userbtn.focus::after, .lay-minimalrow .hometop .userbtn.focus::after { background: var(--focus); height: 5px; bottom: -15px; }
 .lay-minimal .hometop .navbtn.icon.focus::after, .lay-minimalrow .hometop .navbtn.icon.focus::after { bottom: -19px; }
-.lay-minimal .hometop .navbtn.on.focus::after, .lay-minimalrow .hometop .navbtn.on.focus::after { background: var(--focus); }
 .lay-minimal .hometop .clock .d, .lay-minimalrow .hometop .clock .d { color: var(--focus); }
 /* Side menu: selection like the A–Z rail, bigger text with a square in front, no box */
 .lay-side .hometop .navbtn, .lay-side .hometop .userbtn { position: relative; background: transparent; box-shadow: none; transform: none; transition: font-size 120ms ease; }
