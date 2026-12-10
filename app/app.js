@@ -6,7 +6,7 @@
 const APP = 'PLEX arctic';
 /* PLEX:arctic wordmark (Archivo Expanded Black + Orbitron), outlined so it needs no font. */
 const LOGO = '<svg class="logo" viewBox="-4.6 30.6 549.5 86.1" role="img" aria-label="PLEX:arctic"><path fill="currentColor" d="M8.2 112.0V34.9H70.2Q77.8 34.9 83.6 38.3Q89.4 41.7 92.7 47.8Q95.9 53.9 95.9 61.9Q95.9 70.1 92.6 76.2Q89.3 82.4 83.5 85.7Q77.7 89.1 70.2 89.1H35.9V112.0ZM35.9 70.0H62.4Q66.7 70.0 68.8 67.9Q70.8 65.9 70.8 62.0Q70.8 59.3 69.9 57.6Q68.9 55.8 67.1 54.9Q65.2 54.0 62.4 54.0H35.9ZM102.9 112.0V34.9H130.5V90.8H180.5V112.0ZM188.7 112.0V34.9H271.0V54.0H216.4V64.0H263.5V82.2H216.4V92.8H271.9V112.0ZM275.8 112.0 312.5 72.2 279.2 34.9H314.9L330.0 53.1H330.9L347.0 34.9H379.7L346.1 71.1L382.8 112.0H347.2L328.8 90.2H327.8L308.7 112.0Z"/><path class="logo-colon" d="M396.5 112.0V107.0H401.4V112.0ZM396.5 94.8V89.8H401.4V94.8Z"/><path fill="currentColor" d="M421.7 112.0Q420.4 112.0 419.2 111.3Q418.1 110.6 417.5 109.5Q416.8 108.4 416.8 107.0V98.9H435.1V95.0Q435.1 94.6 434.8 94.3Q434.5 94.0 434.2 94.0H416.8V89.9H434.3Q435.6 89.9 436.8 90.6Q437.9 91.2 438.6 92.4Q439.2 93.5 439.2 94.9V112.0ZM421.9 107.8H435.1V102.7H420.9V106.9Q420.9 107.3 421.2 107.6Q421.5 107.8 421.9 107.8ZM443.4 112.0V94.9Q443.4 93.5 444.1 92.4Q444.8 91.3 445.9 90.6Q447.0 89.9 448.4 89.9H460.7V94.0H448.5Q448.1 94.0 447.8 94.3Q447.5 94.6 447.5 95.0V112.0ZM468.7 112.0Q467.4 112.0 466.3 111.3Q465.2 110.6 464.5 109.5Q463.8 108.4 463.8 107.0V94.9Q463.8 93.5 464.5 92.4Q465.2 91.3 466.3 90.6Q467.4 89.9 468.7 89.9H486.1V94.0H468.9Q468.5 94.0 468.2 94.3Q467.9 94.6 467.9 95.0V106.9Q467.9 107.3 468.2 107.6Q468.5 107.8 468.9 107.8H486.2V112.0ZM495.0 112.0Q493.6 112.0 492.5 111.3Q491.4 110.6 490.7 109.5Q490.1 108.4 490.1 107.0V83.0H494.2V89.9H503.2V94.0H494.2V106.9Q494.2 107.3 494.4 107.6Q494.7 107.8 495.1 107.8H503.2V112.0ZM507.0 112.0V89.9H511.2V112.0ZM507.0 86.8V82.7H511.2V86.8ZM520.7 112.0Q519.3 112.0 518.2 111.3Q517.1 110.6 516.4 109.5Q515.7 108.4 515.7 107.0V94.9Q515.7 93.5 516.4 92.4Q517.1 91.3 518.2 90.6Q519.3 89.9 520.7 89.9H538.1V94.0H520.8Q520.4 94.0 520.1 94.3Q519.9 94.6 519.9 95.0V106.9Q519.9 107.3 520.1 107.6Q520.4 107.8 520.8 107.8H538.2V112.0Z"/></svg>';
-const VERSION = '0.81.0';
+const VERSION = '0.82.0';
 
 /* ---------- storage and settings ---------- */
 const store = {
@@ -78,6 +78,7 @@ function loadUserPrefs() {
   S.accent = store.get(userKey('accent'), null) || store.get('accent', 'color');
   S.theme = store.get(userKey('theme'), null) || store.get('theme', 'dark');
   S.bg = store.get(userKey('bg'), null) || 'match';
+  S.btn = store.get(userKey('btn'), null) === 'accent' ? 'accent' : 'standard';
   S.seasonAccent = store.get(userKey('seasonAccent'), false) === true;
   S.playerStyle = store.get(userKey('playerStyle'), null) || 'frame';
   /* the look is each profile's own; a profile that never chose starts from what this TV had */
@@ -889,14 +890,14 @@ setInterval(() => { if ((S.theme === 'auto' && stage.dataset.theme !== effective
 const ACCENTS = [['mono', 'accentMono'], ['color', 'accentColor'], ['ember', 'palEmber'], ['aurora', 'palAurora'], ['gold', 'palGold'], ['sakura', 'palSakura'], ['cobalt', 'palCobalt'],
   ['crimson', 'palCrimson'], ['amber', 'palAmber'], ['lagoon', 'palLagoon'], ['violet', 'palViolet'], ['copper', 'palCopper'], ['mint', 'palMint'], ['ice', 'palIce'], ['glacier', 'palGlacier'], ['honey', 'palHoney']];
 /* backgrounds: "match" uses the accent's own base; the others replace it (dark and light versions) */
-const BGS = [['match', 'bgMatch'], ['graphite', 'bgGraphite'], ['oled', 'bgOled'], ['midnight', 'bgMidnight'], ['forest', 'bgForest'], ['plum', 'bgPlum'], ['espresso', 'bgEspresso']];
-const BG_SW = { graphite: ['#111113', '#1C1C1F', '#F4F4F1'], oled: ['#000000', '#121214', '#FFFFFF'], midnight: ['#0B1020', '#151C30', '#EEF2F8'], forest: ['#0B130F', '#142019', '#EFF4F0'], plum: ['#130D17', '#201726', '#F4EFF6'], espresso: ['#15100C', '#231B15', '#F6F1E9'] };
+const BGS = [['match', 'bgMatch'], ['graphite', 'bgGraphite'], ['oled', 'bgOled'], ['midnight', 'bgMidnight'], ['forest', 'bgForest'], ['plum', 'bgPlum'], ['espresso', 'bgEspresso'], ['navy', 'bgNavy'], ['umber', 'bgUmber']];
+const BG_SW = { graphite: ['#111113', '#1C1C1F', '#F4F4F1'], oled: ['#000000', '#121214', '#FFFFFF'], midnight: ['#0B1020', '#151C30', '#EEF2F8'], forest: ['#0B130F', '#142019', '#EFF4F0'], plum: ['#130D17', '#201726', '#F4EFF6'], espresso: ['#15100C', '#231B15', '#F6F1E9'], navy: ['#0C1830', '#152444', '#EAF0FA'], umber: ['#21150C', '#312013', '#F7EFE4'] };
 function bgSwatch(id) { return BG_SW[id] ? '<span class="bgsw" aria-hidden="true">' + BG_SW[id].map((c) => '<i style="background: ' + c + '"></i>').join('') + '</span>' : ''; }
 /* ready-made looks: mode, background and accent in one press */
 const PRESETS = [
-  ['arctic', 'preArctic', 'dark', 'match', 'color'], ['polar', 'prePolar', 'dark', 'match', 'ice'], ['glacierd', 'preIce', 'dark', 'match', 'glacier'], ['nordic', 'preNordic', 'dark', 'midnight', 'color'],
+  ['arctic', 'preArctic', 'dark', 'match', 'color'], ['polar', 'prePolar', 'dark', 'match', 'ice'], ['polarbold', 'prePolarBold', 'dark', 'navy', 'glacier', 'accent'], ['glacierd', 'preIce', 'dark', 'match', 'glacier'], ['nordic', 'preNordic', 'dark', 'midnight', 'color'],
   ['ocean', 'preOcean', 'dark', 'midnight', 'lagoon'], ['deepsea', 'preDeepSea', 'dark', 'midnight', 'cobalt'], ['aurora', 'preAurora', 'dark', 'midnight', 'aurora'], ['forest', 'preForest', 'dark', 'forest', 'aurora'],
-  ['minttea', 'preMintTea', 'dark', 'forest', 'mint'], ['honey', 'preAmber', 'dark', 'match', 'honey'], ['emberp', 'preEmber', 'dark', 'espresso', 'ember'], ['cinema', 'preCinema', 'dark', 'espresso', 'gold'],
+  ['minttea', 'preMintTea', 'dark', 'forest', 'mint'], ['honey', 'preAmber', 'dark', 'match', 'honey'], ['emberbold', 'preEmberBold', 'dark', 'umber', 'honey', 'accent'], ['emberp', 'preEmber', 'dark', 'espresso', 'ember'], ['cinema', 'preCinema', 'dark', 'espresso', 'gold'],
   ['rosewood', 'preRosewood', 'dark', 'espresso', 'copper'], ['sunset', 'preSunset', 'dark', 'plum', 'copper'], ['royal', 'preRoyal', 'dark', 'plum', 'violet'], ['neon', 'preNeon', 'dark', 'oled', 'sakura'],
   ['crimsonn', 'preCrimson', 'dark', 'oled', 'crimson'], ['pitch', 'prePitch', 'dark', 'oled', 'mono'], ['graphite', 'preGraphite', 'dark', 'graphite', 'mono'],
   ['daylight', 'preDaylight', 'light', 'match', 'mono'], ['paper', 'prePaper', 'light', 'espresso', 'ember'], ['linen', 'preLinen', 'light', 'espresso', 'gold'], ['frost', 'preFrost', 'light', 'midnight', 'cobalt'],
@@ -946,9 +947,11 @@ function applyTheme() {
   stage.dataset.accent = acc === 'mono' ? 'mono' : 'color';
   stage.dataset.palette = acc === 'mono' || acc === 'color' ? '' : acc;
   stage.dataset.bg = S.bg && S.bg !== 'match' ? S.bg : '';
+  stage.dataset.btn = S.btn === 'accent' ? 'accent' : '';
 }
+function setBtn(x) { S.btn = x === 'accent' ? 'accent' : 'standard'; store.set(userKey('btn'), S.btn); applyTheme(); }
 function setBg(x) { S.bg = x; store.set(userKey('bg'), x); applyTheme(); }
-function presetOn(p) { return S.theme === p[2] && (S.bg || 'match') === p[3] && S.accent === p[4]; }
+function presetOn(p) { return S.theme === p[2] && (S.bg || 'match') === p[3] && S.accent === p[4] && (S.btn || 'standard') === (p[5] || 'standard'); }
 const HOME_LAYOUTS = [['classic', 'layClassic'], ['upnext', 'upNext'], ['backdrop', 'layBackdrop'], ['side', 'laySide'], ['tiles', 'layTiles'], ['wall', 'layWall'], ['minimal', 'layMinimal'], ['minimalrow', 'layMinimalRow']];
 function homeLayout() { const x = store.get(userKey('homeLayout'), 'classic'); return HOME_LAYOUTS.some((l) => l[0] === x) ? x : 'classic'; }
 function setHomeLayout(x) { store.set(userKey('homeLayout'), x); }
@@ -966,10 +969,10 @@ let homeFocusHook = null;
 /* The Look menu on Home: ready-made looks previewed live while you move, the Home layout, and a way on to Settings.
    OK keeps a look; Back (or moving off the looks) puts the old one back. */
 function lookMenu() {
-  const was = { theme: S.theme, bg: S.bg, accent: S.accent, season: S.seasonAccent };
+  const was = { theme: S.theme, bg: S.bg, accent: S.accent, season: S.seasonAccent, btn: S.btn };
   let kept = false;
-  const show = (p) => { S.theme = p[2]; S.bg = p[3]; S.accent = p[4]; S.seasonAccent = false; applyTheme(); };
-  const restore = () => { S.theme = was.theme; S.bg = was.bg; S.accent = was.accent; S.seasonAccent = was.season; applyTheme(); };
+  const show = (p) => { S.theme = p[2]; S.bg = p[3]; S.accent = p[4]; S.btn = p[5] || 'standard'; S.seasonAccent = false; applyTheme(); };
+  const restore = () => { S.theme = was.theme; S.bg = was.bg; S.accent = was.accent; S.btn = was.btn; S.seasonAccent = was.season; applyTheme(); };
   const sw = (p) => { const b = BG_SW[p[3]] || ACCENT_SW[p[4]] || [], a = ACCENT_SW[p[4]] || []; const lt = p[2] === 'light', bg = lt ? ((BG_SW[p[3]] || [])[2] || '#F4F4F1') : b[0], sf = lt ? '#FFFFFF' : b[1], c1 = p[4] === 'mono' && lt ? '#18181A' : a[2], c2 = p[4] === 'mono' && lt ? '#5C5C60' : a[3];
     return '<span class="looksw" aria-hidden="true" style="background: ' + bg + '"><i style="background: ' + (p[2] === 'light' ? '#18181A' : '#F1F1EC') + '"></i><span><i style="background: ' + c1 + '"></i><i style="background: ' + c2 + '"></i><i style="background: ' + sf + '"></i></span></span>'; };
   const cur = PRESETS.find(presetOn);
@@ -978,19 +981,17 @@ function lookMenu() {
     (cur ? '' : '<div class="subrow lookrow f" data-key="lk-now" data-onfocus="' + A(restore) + '" data-act="' + A(() => closeModal()) + '"><span class="chk">' + ICON.check + '</span><span class="lang">' + esc(t('lookCurrent')) + '</span></div>') +
     PRESETS.map((p) => '<div class="subrow lookrow f" data-key="lk-' + p[0] + '" data-onfocus="' + A(() => show(p)) + '" data-act="' + A(() => { kept = true; S.seasonAccent = false; store.set(userKey('seasonAccent'), false); applyPreset(p); closeModal(); }) + '">' +
       '<span class="chk">' + (cur === p ? ICON.check : '') + '</span>' + sw(p) + '<span class="lang">' + esc(t(p[1])) + '</span></div>').join('') + '</div>' +
-    '<div class="lookfoot"><div class="subrow f" data-key="lk-lay" data-onfocus="' + A(restore) + '" data-act="' + A(() => layoutMenu()) + '"><span class="chk">' + ICON.grid + '</span><span class="lang">' + esc(t('lookLayout')) + '</span><span class="tags"><span class="tag">' + esc(t((HOME_LAYOUTS.find((l) => l[0] === lay) || HOME_LAYOUTS[0])[1])) + '</span></span></div>' +
+    '<div class="lookfoot"><div class="looklay"><span class="label">' + esc(t('lookLayout')) + '</span><div class="seg wrap">' +
+    HOME_LAYOUTS.map((l) => '<button type="button" class="f' + (lay === l[0] ? ' on' : '') + '" data-key="ly-' + l[0] + '" data-onfocus="' + A(restore) + '" data-act="' + A(() => { setHomeLayout(l[0]); closeModal(true); current.focusKey = 'nav-look'; rerun(); }) + '">' + esc(t(l[1])) + '</button>').join('') + '</div></div>' +
     '<div class="subrow f" data-key="lk-more" data-onfocus="' + A(restore) + '" data-act="' + A(() => { closeModal(true); setCat = 'look'; go(viewSettings); }) + '"><span class="chk">' + ICON.sliders + '</span><span class="lang">' + esc(t('lookMore')) + '</span><span class="tags">' + (ICON.chev || '') + '</span></div>' +
     '<p class="sheettext small">' + esc(t('lookHint') + (was.season && seasonalAccent(new Date()) ? ' ' + t('lookSeason') : '')) + '</p></div>', cur ? 'lk-' + cur[0] : 'lk-now');
   if (el) { el.classList.add('looksheet'); el._onclose = () => { if (!kept) restore(); }; }
-}
-function layoutMenu() {
-  const lay = homeLayout();
-  openModal(sheetHeader(t('lookLayout'), '') + '<div class="optlist">' + HOME_LAYOUTS.map((l) => optionRow('ly-' + l[0], t(l[1]), [], lay === l[0], A(() => { setHomeLayout(l[0]); closeModal(true); current.focusKey = 'nav-look'; rerun(); }), t(l[1] + 'Note'))).join('') + '</div>', 'ly-' + lay);
 }
 function applyPreset(p) {
   S.theme = p[2]; store.set(userKey('theme'), p[2]);
   S.bg = p[3]; store.set(userKey('bg'), p[3]);
   S.accent = p[4]; store.set(userKey('accent'), p[4]);
+  S.btn = p[5] || 'standard'; store.set(userKey('btn'), S.btn);
   applyTheme();
 }
 /* "Match the film": on a film's or show's page the background takes a faint tint from its poster */
@@ -1220,6 +1221,7 @@ function viewSettings() {
     row(t('lookLayout'), '<div class="seg wrap">' + HOME_LAYOUTS.map((l) => '<button type="button" class="f' + (homeLayout() === l[0] ? ' on' : '') + '" data-key="hl-' + l[0] + '" data-act="' + A(() => { setHomeLayout(l[0]); rerun(); }) + '">' + esc(t(l[1])) + '</button>').join('') + '</div>') +
     row(t('theme'), '<div class="seg">' + THEMES.map((x) => '<button type="button" class="f' + (S.theme === x[0] ? ' on' : '') + '" data-key="th-' + x[0] + '" data-act="' + A(() => { setTheme(x[0]); rerun(); }) + '">' + esc(t(x[1])) + '</button>').join('') + '</div>' + (S.theme === 'auto' ? '<span class="sval">' + esc(autoNote()) + '</span>' : '')) +
     row(t('bgRow'), '<div class="seg wrap">' + BGS.map((x) => '<button type="button" class="f' + ((S.bg || 'match') === x[0] ? ' on' : '') + '" data-key="bg-' + x[0] + '" data-act="' + A(() => { setBg(x[0]); rerun(); }) + '">' + bgSwatch(x[0]) + esc(t(x[1])) + '</button>').join('') + '</div>', t('bgRowNote')) +
+    row(t('btnRow'), '<div class="seg">' + [['standard', 'btnStandard'], ['accent', 'btnAccent']].map((x) => '<button type="button" class="f' + ((S.btn || 'standard') === x[0] ? ' on' : '') + '" data-key="btn-' + x[0] + '" data-act="' + A(() => { setBtn(x[0]); rerun(); }) + '">' + esc(t(x[1])) + '</button>').join('') + '</div>', t('btnRowNote')) +
     row(t('accent'), '<div class="seg wrap">' + ACCENTS.map((x) => '<button type="button" class="f' + (S.accent === x[0] ? ' on' : '') + '" data-key="ac-' + x[0] + '" data-act="' + A(() => { setAccent(x[0]); rerun(); }) + '">' + accentSwatch(x[0]) + esc(t(x[1])) + '</button>').join('') + '</div>') +
     row(t('filmTintRow'), '<div class="seg">' + [[true, t('swOn')], [false, t('off')]].map((x) => '<button type="button" class="f' + ((store.get(userKey('filmTint'), true) !== false) === x[0] ? ' on' : '') + '" data-key="ft-' + x[0] + '" data-act="' + A(() => { store.set(userKey('filmTint'), x[0]); rerun(); }) + '">' + esc(x[1]) + '</button>').join('') + '</div>', t('filmTintNote')) +
     row(t('seasonAccentRow'), '<div class="seg">' + [[true, t('swOn')], [false, t('off')]].map((x) => '<button type="button" class="f' + (!!S.seasonAccent === x[0] ? ' on' : '') + '" data-key="sa-' + x[0] + '" data-act="' + A(() => { S.seasonAccent = x[0]; store.set(userKey('seasonAccent'), x[0]); applyTheme(); rerun(); }) + '">' + esc(x[1]) + '</button>').join('') + '</div>' +
@@ -1825,8 +1827,8 @@ function homeTop(d) {
     '</nav>' +
     '<div class="hright">' +
     '<button type="button" class="wtbadge" hidden data-act="' + A(() => wtPanel()) + '"></button>' +
-    '<button type="button" class="navbtn icon f" data-key="nav-look" aria-label="' + esc(t('lookTitle')) + '" data-act="' + A(() => lookMenu()) + '">' + LOOK_ICON + '<span class="nlbl">' + esc(t('lookTitle')) + '</span></button>' +
     '<button type="button" class="navbtn icon f" data-key="nav-settings" aria-label="' + esc(t('settings')) + '" data-act="' + A(() => go(viewSettings)) + '">' + ICON.sliders + '<span class="nlbl">' + esc(t('settings')) + '</span></button>' +
+    '<button type="button" class="navbtn icon f" data-key="nav-look" aria-label="' + esc(t('lookTitle')) + '" data-act="' + A(() => lookMenu()) + '">' + LOOK_ICON + '<span class="nlbl">' + esc(t('lookTitle')) + '</span></button>' +
     '<button type="button" class="userbtn f" data-key="nav-user" data-act="' + A(() => go(viewUsers)) + '"><span class="av">' + esc(String(name).charAt(0).toUpperCase()) + '</span>' + esc(name) + '</button>' +
     clockHTML(false, 'margin-left: 16px') + '</div></div>';
 }
