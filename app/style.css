@@ -2135,3 +2135,4 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 /* Minimal bar: the date sits beside the time, on its baseline */
 .lay-minimal .hometop .clock, .lay-minimalrow .hometop .clock { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 18px; margin-top: -3px; text-align: left; }
 .lay-minimal .hometop .clock .d, .lay-minimalrow .hometop .clock .d { margin: 0; white-space: nowrap; }
+.lay-minimal .hometop .userbtn, .lay-minimalrow .hometop .userbtn { font-size: 30px; font-weight: var(--w600); letter-spacing: 0; }
