@@ -2142,3 +2142,7 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 .lay-minimal .hometop .navbtn:not(.icon)::after, .lay-minimalrow .hometop .navbtn:not(.icon)::after, .lay-minimal .hometop .navbtn:not(.icon).focus::after, .lay-minimalrow .hometop .navbtn:not(.icon).focus::after { bottom: -6px; }
 .lay-minimal .hometop .userbtn::after, .lay-minimalrow .hometop .userbtn::after, .lay-minimal .hometop .userbtn.focus::after, .lay-minimalrow .hometop .userbtn.focus::after { bottom: -9px; }
 .lay-minimal .hometop .navbtn.icon::after, .lay-minimalrow .hometop .navbtn.icon::after, .lay-minimal .hometop .navbtn.icon.focus::after, .lay-minimalrow .hometop .navbtn.icon.focus::after { bottom: -15px; }
+/* the drawings inside the icons stop a few pixels short of their box: nudge them down onto the shared line */
+.lay-minimal .hometop .navbtn.icon svg, .lay-minimalrow .hometop .navbtn.icon svg { position: relative; top: 5px; }
+.lay-minimal .hometop .navbtn.icon .lookicon, .lay-minimalrow .hometop .navbtn.icon .lookicon { top: 6px; }
+.lay-minimal .hometop .userbtn, .lay-minimalrow .hometop .userbtn { top: 1px; }
