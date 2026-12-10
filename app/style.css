@@ -2020,16 +2020,16 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 .lay-backdrop .spotin { padding-left: 0; }
 
 /* Minimal: the menu is a bar along the bottom, the banner text sits top-left */
-.screen.lay-minimal, .screen.lay-minimalrow { padding-bottom: 136px; }
+.screen.lay-minimal, .screen.lay-minimalrow { padding-bottom: 120px; }
 .lay-minimal .homebd .bdfade { background: linear-gradient(90deg, rgba(var(--bg-rgb),0.95) 0%, rgba(var(--bg-rgb),0.8) 30%, rgba(var(--bg-rgb),0.3) 56%, rgba(var(--bg-rgb),0) 74%), linear-gradient(0deg, rgba(var(--bg-rgb),0.92) 0%, rgba(var(--bg-rgb),0.7) 28%, rgba(var(--bg-rgb),0) 52%); }
 .lay-minimalrow .homebd .bdfade { background: linear-gradient(90deg, rgba(var(--bg-rgb),0.95) 0%, rgba(var(--bg-rgb),0.8) 30%, rgba(var(--bg-rgb),0.3) 56%, rgba(var(--bg-rgb),0) 74%), linear-gradient(0deg, rgba(var(--bg-rgb),0.95) 0%, rgba(var(--bg-rgb),0.85) 44%, rgba(var(--bg-rgb),0) 72%); }
-.screen.lay-minimal > .hometop, .screen.lay-minimalrow > .hometop { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 136px; box-sizing: border-box; padding: 0 120px 30px; align-items: flex-end; gap: 8px; background: rgba(var(--bg-rgb),0.82); border-top: 1px solid var(--line); }
+.screen.lay-minimal > .hometop, .screen.lay-minimalrow > .hometop { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 120px; box-sizing: border-box; padding: 0 120px; align-items: center; gap: 8px; background: rgba(var(--bg-rgb),0.82); border-top: 1px solid var(--line); }
 .lay-minimal .hlogo, .lay-minimalrow .hlogo { display: none; }
-.lay-minimal .hright, .lay-minimalrow .hright { align-items: flex-end; gap: 8px; }
+.lay-minimal .hright, .lay-minimalrow .hright { align-items: center; gap: 8px; }
 .lay-minimal .userbtn, .lay-minimalrow .userbtn { background: transparent; }
 .lay-minimal .hometop .clock, .lay-minimalrow .hometop .clock { margin-left: 28px !important; }
 .lay-minimal .scroll, .lay-minimalrow .scroll { padding-bottom: 0; overflow: hidden; }
-.lay-minimal .spottop { height: 848px; }
+.lay-minimal .spottop { height: 864px; }
 .lay-minimalrow .scroll { display: flex; flex-direction: column; }
 .lay-minimalrow .spottop { position: relative; flex: 1 1 auto; min-height: 0; height: auto; }
 .lay-minimal .spotin, .lay-minimalrow .spotin { justify-content: flex-start; padding: 40px 0 0 24px; }
@@ -2114,16 +2114,16 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 .lay-minimal .spotin > :not(p) + .actions, .lay-minimalrow .spotin > :not(p) + .actions { margin-top: auto; }
 .lay-minimal .spotin, .lay-minimalrow .spotin { padding-bottom: 6px; }
 /* Minimal bar: words with an accent underline, no boxes; the date takes the accent too */
-.lay-minimal .hometop .navbtn, .lay-minimalrow .hometop .navbtn, .lay-minimal .hometop .userbtn, .lay-minimalrow .hometop .userbtn { position: relative; height: auto; margin-bottom: -3px; padding: 0 18px; border-radius: 0; background: transparent; box-shadow: none; transform: none; font-size: 44px; font-weight: var(--w700); line-height: 1; letter-spacing: calc(-0.01em * var(--tight, 1)); color: var(--muted); }
-.lay-minimal .hometop .navbtn.icon, .lay-minimalrow .hometop .navbtn.icon { width: auto; margin-bottom: 1px; }
+.lay-minimal .hometop .navbtn, .lay-minimalrow .hometop .navbtn, .lay-minimal .hometop .userbtn, .lay-minimalrow .hometop .userbtn { position: relative; height: auto; margin-bottom: 0; padding: 0 18px; border-radius: 0; background: transparent; box-shadow: none; transform: none; font-size: 44px; font-weight: var(--w700); line-height: 1; letter-spacing: calc(-0.01em * var(--tight, 1)); color: var(--muted); }
+.lay-minimal .hometop .navbtn.icon, .lay-minimalrow .hometop .navbtn.icon { width: auto; }
 .lay-minimal .hometop .navbtn.icon svg, .lay-minimalrow .hometop .navbtn.icon svg { width: 38px; height: 38px; }
 .lay-minimal .hometop .userbtn .av, .lay-minimalrow .hometop .userbtn .av { display: none; }
-.lay-minimal .hometop .navbtn::after, .lay-minimalrow .hometop .navbtn::after, .lay-minimal .hometop .userbtn::after, .lay-minimalrow .hometop .userbtn::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: -14px; height: 4px; background: transparent; }
-.lay-minimal .hometop .navbtn.icon::after, .lay-minimalrow .hometop .navbtn.icon::after { bottom: -18px; }
+.lay-minimal .hometop .navbtn::after, .lay-minimalrow .hometop .navbtn::after, .lay-minimal .hometop .userbtn::after, .lay-minimalrow .hometop .userbtn::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: -9px; height: 3px; background: transparent; }
+.lay-minimal .hometop .navbtn.icon::after, .lay-minimalrow .hometop .navbtn.icon::after { bottom: -12px; }
 .lay-minimal .hometop .navbtn.on, .lay-minimalrow .hometop .navbtn.on { color: var(--fg); }
 .lay-minimal .hometop .navbtn.focus, .lay-minimalrow .hometop .navbtn.focus, .lay-minimal .hometop .userbtn.focus, .lay-minimalrow .hometop .userbtn.focus { color: var(--fg); background: transparent; box-shadow: none; transform: none; }
-.lay-minimal .hometop .navbtn.focus::after, .lay-minimalrow .hometop .navbtn.focus::after, .lay-minimal .hometop .userbtn.focus::after, .lay-minimalrow .hometop .userbtn.focus::after { background: var(--focus); height: 5px; bottom: -15px; }
-.lay-minimal .hometop .navbtn.icon.focus::after, .lay-minimalrow .hometop .navbtn.icon.focus::after { bottom: -19px; }
+.lay-minimal .hometop .navbtn.focus::after, .lay-minimalrow .hometop .navbtn.focus::after, .lay-minimal .hometop .userbtn.focus::after, .lay-minimalrow .hometop .userbtn.focus::after { background: var(--focus); height: 3px; bottom: -9px; }
+.lay-minimal .hometop .navbtn.icon.focus::after, .lay-minimalrow .hometop .navbtn.icon.focus::after { bottom: -12px; }
 .lay-minimal .hometop .clock .d, .lay-minimalrow .hometop .clock .d { color: var(--focus); }
 /* Side menu: selection like the A–Z rail, bigger text with a square in front, no box */
 .lay-side .hometop .navbtn, .lay-side .hometop .userbtn { position: relative; background: transparent; box-shadow: none; transform: none; transition: font-size 120ms ease; }
@@ -2132,3 +2132,6 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 .lay-side .hometop .navbtn.focus, .lay-side .hometop .userbtn.focus { background: transparent; box-shadow: none; transform: none; color: var(--fg); font-size: 32px; }
 .lay-side .hometop .navbtn.focus::before, .lay-side .hometop .userbtn.focus::before { content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin-top: -5px; background: var(--focus); }
 .lay-side .hometop .userbtn { padding-left: 22px; }
+/* Minimal bar: the date sits beside the time, on its baseline */
+.lay-minimal .hometop .clock, .lay-minimalrow .hometop .clock { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 18px; margin-top: -3px; text-align: left; }
+.lay-minimal .hometop .clock .d, .lay-minimalrow .hometop .clock .d { margin: 0; white-space: nowrap; }
