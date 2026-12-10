@@ -6,7 +6,7 @@
 const APP = 'PLEX arctic';
 /* PLEX:arctic wordmark (Archivo Expanded Black + Orbitron), outlined so it needs no font. */
 const LOGO = '<svg class="logo" viewBox="-4.6 30.6 549.5 86.1" role="img" aria-label="PLEX:arctic"><path fill="currentColor" d="M8.2 112.0V34.9H70.2Q77.8 34.9 83.6 38.3Q89.4 41.7 92.7 47.8Q95.9 53.9 95.9 61.9Q95.9 70.1 92.6 76.2Q89.3 82.4 83.5 85.7Q77.7 89.1 70.2 89.1H35.9V112.0ZM35.9 70.0H62.4Q66.7 70.0 68.8 67.9Q70.8 65.9 70.8 62.0Q70.8 59.3 69.9 57.6Q68.9 55.8 67.1 54.9Q65.2 54.0 62.4 54.0H35.9ZM102.9 112.0V34.9H130.5V90.8H180.5V112.0ZM188.7 112.0V34.9H271.0V54.0H216.4V64.0H263.5V82.2H216.4V92.8H271.9V112.0ZM275.8 112.0 312.5 72.2 279.2 34.9H314.9L330.0 53.1H330.9L347.0 34.9H379.7L346.1 71.1L382.8 112.0H347.2L328.8 90.2H327.8L308.7 112.0Z"/><path class="logo-colon" d="M396.5 112.0V107.0H401.4V112.0ZM396.5 94.8V89.8H401.4V94.8Z"/><path fill="currentColor" d="M421.7 112.0Q420.4 112.0 419.2 111.3Q418.1 110.6 417.5 109.5Q416.8 108.4 416.8 107.0V98.9H435.1V95.0Q435.1 94.6 434.8 94.3Q434.5 94.0 434.2 94.0H416.8V89.9H434.3Q435.6 89.9 436.8 90.6Q437.9 91.2 438.6 92.4Q439.2 93.5 439.2 94.9V112.0ZM421.9 107.8H435.1V102.7H420.9V106.9Q420.9 107.3 421.2 107.6Q421.5 107.8 421.9 107.8ZM443.4 112.0V94.9Q443.4 93.5 444.1 92.4Q444.8 91.3 445.9 90.6Q447.0 89.9 448.4 89.9H460.7V94.0H448.5Q448.1 94.0 447.8 94.3Q447.5 94.6 447.5 95.0V112.0ZM468.7 112.0Q467.4 112.0 466.3 111.3Q465.2 110.6 464.5 109.5Q463.8 108.4 463.8 107.0V94.9Q463.8 93.5 464.5 92.4Q465.2 91.3 466.3 90.6Q467.4 89.9 468.7 89.9H486.1V94.0H468.9Q468.5 94.0 468.2 94.3Q467.9 94.6 467.9 95.0V106.9Q467.9 107.3 468.2 107.6Q468.5 107.8 468.9 107.8H486.2V112.0ZM495.0 112.0Q493.6 112.0 492.5 111.3Q491.4 110.6 490.7 109.5Q490.1 108.4 490.1 107.0V83.0H494.2V89.9H503.2V94.0H494.2V106.9Q494.2 107.3 494.4 107.6Q494.7 107.8 495.1 107.8H503.2V112.0ZM507.0 112.0V89.9H511.2V112.0ZM507.0 86.8V82.7H511.2V86.8ZM520.7 112.0Q519.3 112.0 518.2 111.3Q517.1 110.6 516.4 109.5Q515.7 108.4 515.7 107.0V94.9Q515.7 93.5 516.4 92.4Q517.1 91.3 518.2 90.6Q519.3 89.9 520.7 89.9H538.1V94.0H520.8Q520.4 94.0 520.1 94.3Q519.9 94.6 519.9 95.0V106.9Q519.9 107.3 520.1 107.6Q520.4 107.8 520.8 107.8H538.2V112.0Z"/></svg>';
-const VERSION = '0.80.0';
+const VERSION = '0.80.1';
 
 /* ---------- storage and settings ---------- */
 const store = {
@@ -886,17 +886,20 @@ function effectiveTheme() {
 setInterval(() => { if ((S.theme === 'auto' && stage.dataset.theme !== effectiveTheme()) || (S.seasonAccent && (stage.dataset.palette || (stage.dataset.accent === 'mono' ? 'mono' : 'color')) !== accentNow())) applyTheme(); }, 60000);
 /* colour themes on the same base: black & white, Arctic (teal & purple), Ember, Aurora, Cinema, Sakura */
 const ACCENTS = [['mono', 'accentMono'], ['color', 'accentColor'], ['ember', 'palEmber'], ['aurora', 'palAurora'], ['gold', 'palGold'], ['sakura', 'palSakura'], ['cobalt', 'palCobalt'],
-  ['crimson', 'palCrimson'], ['amber', 'palAmber'], ['lagoon', 'palLagoon'], ['violet', 'palViolet'], ['copper', 'palCopper'], ['mint', 'palMint'], ['ice', 'palIce']];
+  ['crimson', 'palCrimson'], ['amber', 'palAmber'], ['lagoon', 'palLagoon'], ['violet', 'palViolet'], ['copper', 'palCopper'], ['mint', 'palMint'], ['ice', 'palIce'], ['glacier', 'palGlacier'], ['honey', 'palHoney']];
 /* backgrounds: "match" uses the accent's own base; the others replace it (dark and light versions) */
 const BGS = [['match', 'bgMatch'], ['graphite', 'bgGraphite'], ['oled', 'bgOled'], ['midnight', 'bgMidnight'], ['forest', 'bgForest'], ['plum', 'bgPlum'], ['espresso', 'bgEspresso']];
 const BG_SW = { graphite: ['#111113', '#1C1C1F', '#F4F4F1'], oled: ['#000000', '#121214', '#FFFFFF'], midnight: ['#0B1020', '#151C30', '#EEF2F8'], forest: ['#0B130F', '#142019', '#EFF4F0'], plum: ['#130D17', '#201726', '#F4EFF6'], espresso: ['#15100C', '#231B15', '#F6F1E9'] };
 function bgSwatch(id) { return BG_SW[id] ? '<span class="bgsw" aria-hidden="true">' + BG_SW[id].map((c) => '<i style="background: ' + c + '"></i>').join('') + '</span>' : ''; }
 /* ready-made looks: mode, background and accent in one press */
 const PRESETS = [
-  ['polar', 'prePolar', 'dark', 'match', 'ice'], ['emberp', 'preEmber', 'dark', 'espresso', 'ember'],
-  ['nordic', 'preNordic', 'dark', 'midnight', 'color'], ['cinema', 'preCinema', 'dark', 'espresso', 'gold'], ['forest', 'preForest', 'dark', 'forest', 'aurora'],
-  ['neon', 'preNeon', 'dark', 'oled', 'sakura'], ['sunset', 'preSunset', 'dark', 'plum', 'copper'], ['ocean', 'preOcean', 'dark', 'midnight', 'lagoon'],
-  ['paper', 'prePaper', 'light', 'espresso', 'ember'], ['frost', 'preFrost', 'light', 'midnight', 'cobalt']
+  ['arctic', 'preArctic', 'dark', 'match', 'color'], ['polar', 'prePolar', 'dark', 'match', 'ice'], ['glacierd', 'preIce', 'dark', 'match', 'glacier'], ['nordic', 'preNordic', 'dark', 'midnight', 'color'],
+  ['ocean', 'preOcean', 'dark', 'midnight', 'lagoon'], ['deepsea', 'preDeepSea', 'dark', 'midnight', 'cobalt'], ['aurora', 'preAurora', 'dark', 'midnight', 'aurora'], ['forest', 'preForest', 'dark', 'forest', 'aurora'],
+  ['minttea', 'preMintTea', 'dark', 'forest', 'mint'], ['honey', 'preAmber', 'dark', 'match', 'honey'], ['emberp', 'preEmber', 'dark', 'espresso', 'ember'], ['cinema', 'preCinema', 'dark', 'espresso', 'gold'],
+  ['rosewood', 'preRosewood', 'dark', 'espresso', 'copper'], ['sunset', 'preSunset', 'dark', 'plum', 'copper'], ['royal', 'preRoyal', 'dark', 'plum', 'violet'], ['neon', 'preNeon', 'dark', 'oled', 'sakura'],
+  ['crimsonn', 'preCrimson', 'dark', 'oled', 'crimson'], ['pitch', 'prePitch', 'dark', 'oled', 'mono'], ['graphite', 'preGraphite', 'dark', 'graphite', 'mono'],
+  ['daylight', 'preDaylight', 'light', 'match', 'mono'], ['paper', 'prePaper', 'light', 'espresso', 'ember'], ['linen', 'preLinen', 'light', 'espresso', 'gold'], ['frost', 'preFrost', 'light', 'midnight', 'cobalt'],
+  ['glacierl', 'preGlacier', 'light', 'midnight', 'glacier'], ['spring', 'preSpring', 'light', 'forest', 'mint'], ['lavender', 'preLavender', 'light', 'plum', 'violet']
 ];
 /* the accent of the season, when "Seasonal accent" is on: Halloween, Christmas, New Year, Valentine's */
 function seasonalAccent(d) {
@@ -915,7 +918,7 @@ const ACCENT_SW = {
   gold: ['#0A0A0A', '#161514', '#E8C468', '#D9CBA6'], sakura: ['#121014', '#1E1A21', '#FF7EB6', '#A78BFA'],
   cobalt: ['#0E1218', '#18202B', '#4DA3FF', '#FF9F43'],
   crimson: ['#140F11', '#221A1D', '#FF5A76', '#FFB4A2'], amber: ['#13110C', '#201C14', '#FFC53D', '#FFE08A'], lagoon: ['#0C1314', '#152022', '#2EE6C5', '#5AD1FF'],
-  ice: ['#0A1220', '#121C2E', '#7FE3FF', '#A9C8FF'],
+  ice: ['#0A1220', '#121C2E', '#7FE3FF', '#A9C8FF'], glacier: ['#0A1220', '#121C2E', '#7FE3FF', '#D4F3FF'], honey: ['#15110E', '#211A15', '#FFB454', '#FFD9A0'],
   violet: ['#100F17', '#1B1926', '#A78BFA', '#60A5FA'], copper: ['#14100F', '#231B19', '#FF9466', '#F9A8D4'], mint: ['#0E1412', '#18211E', '#8AF0C8', '#9CC7FF']
 };
 function accentSwatch(id) { return '<span class="acsw" aria-hidden="true">' + (ACCENT_SW[id] || []).map((c) => '<i style="background: ' + c + '"></i>').join('') + '</span>'; }
@@ -953,8 +956,8 @@ function lookMenu() {
   let kept = false;
   const show = (p) => { S.theme = p[2]; S.bg = p[3]; S.accent = p[4]; S.seasonAccent = false; applyTheme(); };
   const restore = () => { S.theme = was.theme; S.bg = was.bg; S.accent = was.accent; S.seasonAccent = was.season; applyTheme(); };
-  const sw = (p) => { const b = BG_SW[p[3]] || ACCENT_SW[p[4]] || [], a = ACCENT_SW[p[4]] || []; const bg = p[2] === 'light' ? (b[2] || '#F4F4F1') : b[0], sf = p[2] === 'light' ? '#FFFFFF' : b[1];
-    return '<span class="looksw" aria-hidden="true" style="background: ' + bg + '"><i style="background: ' + (p[2] === 'light' ? '#18181A' : '#F1F1EC') + '"></i><span><i style="background: ' + a[2] + '"></i><i style="background: ' + a[3] + '"></i><i style="background: ' + sf + '"></i></span></span>'; };
+  const sw = (p) => { const b = BG_SW[p[3]] || ACCENT_SW[p[4]] || [], a = ACCENT_SW[p[4]] || []; const lt = p[2] === 'light', bg = lt ? ((BG_SW[p[3]] || [])[2] || '#F4F4F1') : b[0], sf = lt ? '#FFFFFF' : b[1], c1 = p[4] === 'mono' && lt ? '#18181A' : a[2], c2 = p[4] === 'mono' && lt ? '#5C5C60' : a[3];
+    return '<span class="looksw" aria-hidden="true" style="background: ' + bg + '"><i style="background: ' + (p[2] === 'light' ? '#18181A' : '#F1F1EC') + '"></i><span><i style="background: ' + c1 + '"></i><i style="background: ' + c2 + '"></i><i style="background: ' + sf + '"></i></span></span>'; };
   const cur = PRESETS.find(presetOn);
   const lay = homeLayout();
   const setLay = (x) => { store.set(userKey('homeLayout'), x); closeModal(true); current.focusKey = 'nav-look'; rerun(); };

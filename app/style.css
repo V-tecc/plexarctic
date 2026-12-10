@@ -1912,6 +1912,12 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 #stage[data-palette="ice"] { --focus: #0B7285; --ring: #0B7285; --on-focus: #FFFFFF; --primary: #3B5BDB; --hl: #3B5BDB; --on-hl: #FFFFFF; --hl-text: #3B5BDB; --ac1: #0B7285; --ac1-rgb: 11,114,133; --ac2: #3B5BDB; --grad: linear-gradient(90deg, #0B7285 0%, #3B5BDB 100%); }
 #stage[data-theme="dark"][data-palette="ice"] { --bg: #0A1220; --surface: #121C2E; --img: #1B2740; --chip: #172238; --line: #24344F; --line3: #172238; --bg-rgb: 10,18,32; --surface-rgb: 18,28,46; --panel-rgb: 14,23,39;
   --focus: #7FE3FF; --ring: #7FE3FF; --on-focus: #04222D; --primary: #A9C8FF; --hl: #A9C8FF; --on-hl: #0B1730; --hl-text: #A9C8FF; --ac1: #7FE3FF; --ac1-rgb: 127,227,255; --ac2: #A9C8FF; }
+#stage[data-palette="glacier"] { --focus: #0B6E7F; --ring: #0B6E7F; --on-focus: #FFFFFF; --primary: #0B6E7F; --hl: #0B6E7F; --on-hl: #FFFFFF; --hl-text: #0B6E7F; --ac1: #0B6E7F; --ac1-rgb: 11,110,127; --ac2: #155E75; --grad: linear-gradient(90deg, #0B6E7F 0%, #22A5BD 100%); }
+#stage[data-theme="dark"][data-palette="glacier"] { --bg: #0A1220; --surface: #121C2E; --img: #1B2740; --chip: #172238; --line: #24344F; --line3: #172238; --bg-rgb: 10,18,32; --surface-rgb: 18,28,46; --panel-rgb: 14,23,39;
+  --focus: #7FE3FF; --ring: #7FE3FF; --on-focus: #04222D; --primary: #7FE3FF; --hl: #7FE3FF; --on-hl: #04222D; --hl-text: #7FE3FF; --ac1: #7FE3FF; --ac1-rgb: 127,227,255; --ac2: #D4F3FF; }
+#stage[data-palette="honey"] { --focus: #B45309; --ring: #B45309; --on-focus: #FFFFFF; --primary: #B45309; --hl: #B45309; --on-hl: #FFFFFF; --hl-text: #9A4707; --ac1: #B45309; --ac1-rgb: 180,83,9; --ac2: #92400E; --grad: linear-gradient(90deg, #B45309 0%, #F59E0B 100%); }
+#stage[data-theme="dark"][data-palette="honey"] { --bg: #15110E; --surface: #211A15; --img: #2E251D; --chip: #2B221B; --line: #3A2E24; --line3: #2B221B; --bg-rgb: 21,17,14; --surface-rgb: 33,26,21; --panel-rgb: 27,21,17;
+  --focus: #FFB454; --ring: #FFB454; --on-focus: #2A1700; --primary: #FFB454; --hl: #FFB454; --on-hl: #2A1700; --hl-text: #FFB454; --ac1: #FFB454; --ac1-rgb: 255,180,84; --ac2: #FFD9A0; }
 /* backgrounds you pick yourself (default "match" keeps the accent's own base); they come after the accents so they win */
 #stage[data-bg="graphite"] { --bg: #F4F4F1; --surface: #FFFFFF; --img: #DDDDD8; --chip: #E8E8E3; --line: #D9D9D3; --line2: #CFCFC9; --line3: #E8E8E3; --bg-rgb: 244,244,241; --surface-rgb: 255,255,255; --panel-rgb: 250,250,247; }
 #stage[data-theme="dark"][data-bg="graphite"] { --bg: #111113; --surface: #1C1C1F; --img: #2A2A2F; --chip: #26262B; --line: #2E2E33; --line2: #3C3C42; --line3: #26262B; --bg-rgb: 17,17,19; --surface-rgb: 28,28,31; --panel-rgb: 22,22,25; }
@@ -1961,13 +1967,15 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 
 /* ---------- Look button and menu on Home, "Up next" layout ---------- */
 .lookicon { width: 36px; height: 36px; }
-.lookicon .l1 { fill: var(--faint); } .lookicon .l2 { fill: var(--focus); } .lookicon .l3 { fill: var(--hl); }
+.lookicon .l1 { fill: var(--faint); } .lookicon .l2 { fill: var(--focus); } .lookicon .l3 { fill: var(--ac2, var(--hl)); }
 .navbtn.icon .lookicon { width: 36px; height: 36px; }
 #stage[data-accent="mono"] .lookicon .l2 { fill: var(--fg); }
 #stage[data-accent="mono"] .lookicon .l3 { fill: var(--stripe); }
-.side.looksheet { padding: 40px 72px; gap: 14px; }
-.looksheet .optlist { gap: 2px; }
-.looksheet .lookrow { min-height: 52px; padding-block: 4px; }
+.side.looksheet { padding: 30px 72px; gap: 14px; }
+.looksheet .optlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; }
+.looksheet .optlist [data-key="lk-now"] { grid-column: 1 / -1; }
+.looksheet .lookrow .lang { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.looksheet .lookrow { min-height: 48px; padding-block: 2px; }
 .looksw { width: 72px; height: 42px; flex-shrink: 0; box-sizing: border-box; padding: 7px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(128,128,128,.45); display: flex; flex-direction: column; justify-content: space-between; }
 .looksw > i { display: block; width: 32px; height: 4px; border-radius: 1px; }
 .looksw > span { display: flex; gap: 5px; }
