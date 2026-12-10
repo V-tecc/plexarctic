@@ -1909,6 +1909,9 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 #stage[data-palette="mint"] { --focus: #0E9F6E; --ring: #0E9F6E; --on-focus: #FFFFFF; --primary: #0F766E; --hl: #0F766E; --on-hl: #FFFFFF; --hl-text: #0F766E; --ac1: #0E9F6E; --ac1-rgb: 14,159,110; --ac2: #0F766E; --grad: linear-gradient(90deg, #059669 0%, #10B981 100%); }
 #stage[data-theme="dark"][data-palette="mint"] { --bg: #0E1412; --surface: #18211E; --img: #212C28; --chip: #1C2622; --line: #29362F; --line3: #1C2622; --bg-rgb: 14,20,18; --surface-rgb: 24,33,30; --panel-rgb: 19,27,24;
   --focus: #8AF0C8; --ring: #8AF0C8; --on-focus: #101010; --primary: #9CC7FF; --hl: #9CC7FF; --on-hl: #101010; --hl-text: #9CC7FF; --ac1: #8AF0C8; --ac1-rgb: 138,240,200; --ac2: #9CC7FF; }
+#stage[data-palette="ice"] { --focus: #0B7285; --ring: #0B7285; --on-focus: #FFFFFF; --primary: #3B5BDB; --hl: #3B5BDB; --on-hl: #FFFFFF; --hl-text: #3B5BDB; --ac1: #0B7285; --ac1-rgb: 11,114,133; --ac2: #3B5BDB; --grad: linear-gradient(90deg, #0B7285 0%, #3B5BDB 100%); }
+#stage[data-theme="dark"][data-palette="ice"] { --bg: #0A1220; --surface: #121C2E; --img: #1B2740; --chip: #172238; --line: #24344F; --line3: #172238; --bg-rgb: 10,18,32; --surface-rgb: 18,28,46; --panel-rgb: 14,23,39;
+  --focus: #7FE3FF; --ring: #7FE3FF; --on-focus: #04222D; --primary: #A9C8FF; --hl: #A9C8FF; --on-hl: #0B1730; --hl-text: #A9C8FF; --ac1: #7FE3FF; --ac1-rgb: 127,227,255; --ac2: #A9C8FF; }
 /* backgrounds you pick yourself (default "match" keeps the accent's own base); they come after the accents so they win */
 #stage[data-bg="graphite"] { --bg: #F4F4F1; --surface: #FFFFFF; --img: #DDDDD8; --chip: #E8E8E3; --line: #D9D9D3; --line2: #CFCFC9; --line3: #E8E8E3; --bg-rgb: 244,244,241; --surface-rgb: 255,255,255; --panel-rgb: 250,250,247; }
 #stage[data-theme="dark"][data-bg="graphite"] { --bg: #111113; --surface: #1C1C1F; --img: #2A2A2F; --chip: #26262B; --line: #2E2E33; --line2: #3C3C42; --line3: #26262B; --bg-rgb: 17,17,19; --surface-rgb: 28,28,31; --panel-rgb: 22,22,25; }
@@ -1955,3 +1958,34 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 /* the arrows are on the skip buttons (Up from the controls): the picked one gets the focus ring, the control below loses its highlight */
 .player.skfocus:not(.nfsel) #skipbtn, .player.skfocus.nfsel #nextfilm { box-shadow: 0 0 0 3px rgba(0,0,0,0.6), 0 0 0 6px #FFFFFF, 0 14px 30px rgba(0,0,0,0.45); }
 .player.skfocus .controls .pbtn.focus, #stage .player.skfocus .controls .pbtn.focus { background: transparent; color: inherit; }
+
+/* ---------- Look button and menu on Home, "Up next" layout ---------- */
+.lookicon { width: 36px; height: 36px; }
+.lookicon .l1 { fill: var(--faint); } .lookicon .l2 { fill: var(--focus); } .lookicon .l3 { fill: var(--hl); }
+.navbtn.icon .lookicon { width: 36px; height: 36px; }
+#stage[data-accent="mono"] .lookicon .l2 { fill: var(--fg); }
+#stage[data-accent="mono"] .lookicon .l3 { fill: var(--stripe); }
+.side.looksheet { padding: 40px 72px; gap: 14px; }
+.looksheet .optlist { gap: 2px; }
+.looksheet .lookrow { min-height: 52px; padding-block: 4px; }
+.looksw { width: 72px; height: 42px; flex-shrink: 0; box-sizing: border-box; padding: 7px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(128,128,128,.45); display: flex; flex-direction: column; justify-content: space-between; }
+.looksw > i { display: block; width: 32px; height: 4px; border-radius: 1px; }
+.looksw > span { display: flex; gap: 5px; }
+.looksw > span i { display: block; width: 16px; height: 9px; border-radius: 2px; }
+.lookfoot { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.looklay { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 14px; }
+.looklay .label { margin: 0; font-size: 20px; font-weight: var(--w600); color: var(--fg); text-transform: none; letter-spacing: 0; }
+.lookfoot .sheettext { margin: 0; padding: 0 14px; }
+.spottop.withnext { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 32px; }
+.upnextp { box-sizing: border-box; height: 100%; padding: 26px 28px; border-radius: 6px; background: var(--surface); display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+.upnextp h2 { margin: 0; font-size: 26px; font-weight: var(--w700); line-height: 32px; }
+.unrow { display: flex; align-items: center; gap: 20px; margin: 0 -10px; padding: 10px; border-radius: 6px; cursor: pointer; transition: transform 140ms ease; }
+.unrow .imgwrap { width: 168px; flex-shrink: 0; }
+.unrow .img { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; object-fit: cover; background: var(--img); }
+.unrow .tx { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.unrow .t { font-size: 22px; font-weight: var(--w700); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.unrow .s { font-size: 18px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.unrow .bar { height: 5px; border-radius: 2px; background: var(--chip); overflow: hidden; }
+.unrow .bar > i { display: block; height: 100%; background: var(--focus); }
+.unrow.focus { background: var(--chip); transform: scale(1.02); box-shadow: inset 0 0 0 2px var(--focus); position: relative; z-index: 2; }
+.unrow.focus .bar { background: var(--line2); }
