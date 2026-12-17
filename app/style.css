@@ -2161,3 +2161,43 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 #stage[data-btn="accent"] .navbtn.on, #stage[data-btn="accent"] .tabs .f.on, #stage[data-btn="accent"] .seg .f.on { background: var(--focus); color: var(--on-focus); border-color: var(--focus); }
 #stage[data-btn="accent"] .lay-minimal .hometop .navbtn.on, #stage[data-btn="accent"] .lay-minimalrow .hometop .navbtn.on, #stage[data-btn="accent"] .lay-side .hometop .navbtn.on { background: transparent; color: var(--fg); }
 .peekinfo .eyebrow { margin-top: 0; }
+
+/* ---------- 0.84: Minimal with posters – shelf list, date strip, buttons for the poster in view ---------- */
+.mrow { align-items: center; gap: 48px; }
+.shelves { width: 330px; flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; }
+.shelfl { display: flex; align-items: center; gap: 14px; height: 44px; font-size: 22px; font-weight: var(--w600); color: var(--muted); white-space: nowrap; }
+.shelfl i { width: 10px; height: 10px; flex-shrink: 0; background: transparent; }
+.shelfl span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.shelfl em { margin-left: auto; font-style: normal; font-size: 17px; font-weight: var(--w600); color: var(--faint); }
+.shelfl.on { font-size: 30px; font-weight: var(--w700); color: var(--fg); }
+.shelfl.on i { background: var(--focus); }
+.shelfbody { flex: 1 1 0; min-width: 0; }
+.shelfbody .hrow.mposters { margin: 0 -12px; padding: 18px 12px; }
+.shelfbody .hrow.mposters > .card { flex: 0 0 calc((100% - 140px) / 8); }
+.peekact { display: none; position: absolute; left: 24px; bottom: 6px; max-width: 760px; flex-direction: column; gap: 18px; }
+.screen.peeking .peekact { display: flex; }
+.peekact p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--fg); max-width: 720px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 2px 14px rgba(var(--bg-rgb),0.9); }
+.peekact .actions { display: flex; gap: 14px; margin: 0; }
+.peekact .btn.ghostbtn:not(.focus) { background: rgba(var(--bg-rgb),0.8); border-color: var(--line2); }
+.mrow.cal { display: block; }
+.mswrap { display: flex; flex-direction: column; gap: 16px; }
+.mshead { display: flex; align-items: baseline; gap: 16px; }
+.mshead h2 { margin: 0; font-size: 26px; font-weight: var(--w700); line-height: 32px; }
+.mshead span { font-size: 20px; color: var(--muted); }
+.msstrip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.mscol { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.msday { display: flex; align-items: baseline; gap: 10px; padding-bottom: 10px; border-bottom: 3px solid var(--line); }
+.msday b { font-size: 52px; font-weight: var(--w300); line-height: 1; letter-spacing: calc(-0.02em * var(--tight, 1)); }
+.msday span { font-size: 17px; font-weight: var(--w800); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.mscol.today .msday { border-bottom-color: var(--focus); }
+.mscol.today .msday span { color: var(--focus); }
+.mscard { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 6px; background: var(--surface); cursor: pointer; transition: transform 140ms ease; }
+.mscard .cp { width: 48px; height: 72px; flex-shrink: 0; border-radius: 4px; overflow: hidden; background: var(--img); }
+.mscard .cp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mscard .ct { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.mscard .ct b { font-size: 18px; font-weight: var(--w700); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mscard .ct small { font-size: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mscard .ct em { font-style: normal; font-size: 13px; font-weight: var(--w800); letter-spacing: 0.08em; color: var(--focus); }
+.mscard.focus { transform: scale(1.04); box-shadow: 0 0 0 3px var(--focus), var(--shadow); position: relative; z-index: 2; }
+.msnone { height: 88px; border-radius: 6px; border: 1px dashed var(--line); }
+.msmore { padding-left: 8px; font-size: 16px; font-weight: var(--w600); color: var(--muted); }

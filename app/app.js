@@ -6,7 +6,7 @@
 const APP = 'PLEX arctic';
 /* PLEX:arctic wordmark (Archivo Expanded Black + Orbitron), outlined so it needs no font. */
 const LOGO = '<svg class="logo" viewBox="-4.6 30.6 549.5 86.1" role="img" aria-label="PLEX:arctic"><path fill="currentColor" d="M8.2 112.0V34.9H70.2Q77.8 34.9 83.6 38.3Q89.4 41.7 92.7 47.8Q95.9 53.9 95.9 61.9Q95.9 70.1 92.6 76.2Q89.3 82.4 83.5 85.7Q77.7 89.1 70.2 89.1H35.9V112.0ZM35.9 70.0H62.4Q66.7 70.0 68.8 67.9Q70.8 65.9 70.8 62.0Q70.8 59.3 69.9 57.6Q68.9 55.8 67.1 54.9Q65.2 54.0 62.4 54.0H35.9ZM102.9 112.0V34.9H130.5V90.8H180.5V112.0ZM188.7 112.0V34.9H271.0V54.0H216.4V64.0H263.5V82.2H216.4V92.8H271.9V112.0ZM275.8 112.0 312.5 72.2 279.2 34.9H314.9L330.0 53.1H330.9L347.0 34.9H379.7L346.1 71.1L382.8 112.0H347.2L328.8 90.2H327.8L308.7 112.0Z"/><path class="logo-colon" d="M396.5 112.0V107.0H401.4V112.0ZM396.5 94.8V89.8H401.4V94.8Z"/><path fill="currentColor" d="M421.7 112.0Q420.4 112.0 419.2 111.3Q418.1 110.6 417.5 109.5Q416.8 108.4 416.8 107.0V98.9H435.1V95.0Q435.1 94.6 434.8 94.3Q434.5 94.0 434.2 94.0H416.8V89.9H434.3Q435.6 89.9 436.8 90.6Q437.9 91.2 438.6 92.4Q439.2 93.5 439.2 94.9V112.0ZM421.9 107.8H435.1V102.7H420.9V106.9Q420.9 107.3 421.2 107.6Q421.5 107.8 421.9 107.8ZM443.4 112.0V94.9Q443.4 93.5 444.1 92.4Q444.8 91.3 445.9 90.6Q447.0 89.9 448.4 89.9H460.7V94.0H448.5Q448.1 94.0 447.8 94.3Q447.5 94.6 447.5 95.0V112.0ZM468.7 112.0Q467.4 112.0 466.3 111.3Q465.2 110.6 464.5 109.5Q463.8 108.4 463.8 107.0V94.9Q463.8 93.5 464.5 92.4Q465.2 91.3 466.3 90.6Q467.4 89.9 468.7 89.9H486.1V94.0H468.9Q468.5 94.0 468.2 94.3Q467.9 94.6 467.9 95.0V106.9Q467.9 107.3 468.2 107.6Q468.5 107.8 468.9 107.8H486.2V112.0ZM495.0 112.0Q493.6 112.0 492.5 111.3Q491.4 110.6 490.7 109.5Q490.1 108.4 490.1 107.0V83.0H494.2V89.9H503.2V94.0H494.2V106.9Q494.2 107.3 494.4 107.6Q494.7 107.8 495.1 107.8H503.2V112.0ZM507.0 112.0V89.9H511.2V112.0ZM507.0 86.8V82.7H511.2V86.8ZM520.7 112.0Q519.3 112.0 518.2 111.3Q517.1 110.6 516.4 109.5Q515.7 108.4 515.7 107.0V94.9Q515.7 93.5 516.4 92.4Q517.1 91.3 518.2 90.6Q519.3 89.9 520.7 89.9H538.1V94.0H520.8Q520.4 94.0 520.1 94.3Q519.9 94.6 519.9 95.0V106.9Q519.9 107.3 520.1 107.6Q520.4 107.8 520.8 107.8H538.2V112.0Z"/></svg>';
-const VERSION = '0.83.0';
+const VERSION = '0.84.0';
 
 /* ---------- storage and settings ---------- */
 const store = {
@@ -2111,58 +2111,126 @@ function drawSpotlight(d, topHTML, extra) {
       '<div class="fade"></div><div class="in"><span class="t">' + esc(itemTitle(it)) + '</span><span class="s">' + esc(sub(it)) + '</span>' + (pct ? '<div class="bar"><i style="width: ' + pct + '%"></i></div>' : '') + '</div></div>';
   }).join('');
   /* "Minimal with a poster row": posters only; looking at one shows its artwork and title behind */
+  /* Minimal with posters: looking at a poster (or a calendar entry) shows its artwork, title, description and its own
+     Play / Details buttons in place of the banner's, so those are always on screen */
   const peekInfo = (o) => {
-    const scr = $('.screen', viewEl), box = $('.peekinfo', viewEl);
+    const scr = $('.screen', viewEl), box = $('.peekinfo', viewEl), act = $('.peekact', viewEl);
     if (!scr || !box) return;
     box.innerHTML = '<span class="eyebrow">' + esc(o.eyebrow) + '</span><h2>' + esc(o.title || '') + '</h2><div class="smeta"><span>' + esc(o.meta || '') + '</span></div>';
+    if (act) act.innerHTML = (o.desc ? '<p>' + esc(o.desc) + '</p>' : '') + '<div class="actions">' +
+      (o.play ? '<button type="button" class="btn primary f" data-key="pk-play" data-act="' + A(o.play) + '">' + ICON.play + esc(o.playLabel || t('play')) + '</button>' : '') +
+      (o.more ? '<button type="button" class="btn ghostbtn f" data-key="pk-more" data-act="' + A(o.more) + '">' + esc(t('details')) + '</button>' : '') + '</div>';
     scr.classList.add('peeking');
     if (o.art) syncBackdrop(/^https?:/.test(o.art) ? o.art : imgURL(o.art, 1600, 900));
   };
   const posterOf = (it) => (it.type === 'episode' ? (it.grandparentThumb || it.parentThumb || it.thumb) : it.type === 'season' ? (it.parentThumb || it.thumb) : it.thumb);
   const plexCard = (g, eyebrow) => (it, i) => {
     const ep = it.type === 'episode', se = it.type === 'season', th = posterOf(it);
-    const o = { eyebrow: eyebrow, title: ep ? it.grandparentTitle : se ? it.parentTitle : it.title, art: ep ? (it.grandparentArt || it.art) : it.art,
-      meta: [ep ? epCode(it) + (it.title ? ' · ' + it.title : '') : se ? it.title : it.year, it.viewOffset ? leftText(it) : (it.duration ? durText(it.duration) : '')].filter(Boolean).join(' · ') };
+    const playable = it.type === 'movie' || ep;
+    const o = { eyebrow: eyebrow, title: ep ? it.grandparentTitle : se ? it.parentTitle : it.title, art: ep ? (it.grandparentArt || it.art) : it.art, desc: it.summary || '',
+      meta: [ep ? epCode(it) + (it.title ? ' · ' + it.title : '') : se ? it.title : it.year, it.viewOffset ? leftText(it) : (it.duration ? durText(it.duration) : '')].filter(Boolean).join(' · '),
+      play: playable ? () => go(viewPlayer, [it.ratingKey]) : null, playLabel: it.viewOffset ? t('resume') : t('play'), more: () => openItem(it) };
     return '<div class="card f" data-key="mp-' + g + '-' + i + '" data-onfocus="' + A(() => peekInfo(o)) + '" data-act="' + A(() => openItem(it)) + '" data-ctx="' + A(() => itemMenu(it)) + '">' + (th ? '<img class="img" loading="lazy" src="' + esc(imgURL(th, 300, 450)) + '" alt="">' : '<div class="img"></div>') + '</div>';
   };
-  const group = (title, cards) => (cards.length ? '<div class="mgroup"><h2>' + esc(title) + '</h2><div class="hrow mposters hide-scroll">' + cards.join('') + '</div></div>' : '');
   const mixNew = () => { const out = []; for (let i = 0; i < 12 && out.length < 20; i++) { if (d.raMAll[i]) out.push(d.raMAll[i]); if (d.raSAll[i]) out.push(d.raSAll[i]); } return out; };
-  const soonCards = () => {
-    const from = new Date(); from.setHours(0, 0, 0, 0);
-    const list = [];
-    radar.shows.filter(calVisible).forEach((sh) => sh.eps.forEach((e) => { const tt = Date.parse(e.airstamp); if (tt >= from.getTime() && tt < from.getTime() + 21 * 86400000) list.push({ s: sh, e: e, t: tt }); }));
-    list.sort((a, b) => a.t - b.t);
-    return list.slice(0, 20).map((x, i) => {
-      const dd = new Date(x.t), today = dayKey(dd) === dayKey(new Date());
-      const day = today ? t('today') : dd.toLocaleDateString(lang().locale, { weekday: 'short', day: 'numeric', month: 'short' });
-      const th = x.s.plex.thumb;
-      const o = { eyebrow: t('comingSoon'), title: x.s.plex.title, art: x.s.plex.art, meta: [day, 'S' + x.e.season + ' E' + x.e.number, x.e.name].filter(Boolean).join(' · ') };
-      return '<div class="card f" data-key="mp-soon-' + i + '" data-onfocus="' + A(() => peekInfo(o)) + '" data-act="' + A(() => (x.s.plex.manual ? manualEpInfo(x.s, x.e) : go(viewDetails, [x.e.ownedKey || x.s.plex.ratingKey]))) + '">' +
-        (th ? '<img class="img" loading="lazy" src="' + esc(/^https?:/.test(th) ? th : imgURL(th, 300, 450)) + '" alt="">' : '<div class="img"></div>') + '<span class="when">' + esc(day) + '</span></div>';
-    });
-  };
-  const widgetsHTML = (tab) => {
+  /* the rows each word in the bar brings, as a short list beside the posters */
+  const shelvesOf = (tab) => {
     const deck = d.deckAll.slice(0, 20);
-    const html = tab === 'movies' ? group(t('newMovies'), d.raMAll.slice(0, 20).map(plexCard('nm', t('newMovies')))) + group(t('continue'), deck.filter((it) => it.type === 'movie').map(plexCard('cm', t('continue'))))
-      : tab === 'shows' ? group(t('newEpisodes'), d.raSAll.slice(0, 20).map(plexCard('ns', t('newEpisodes')))) + group(t('continue'), deck.filter((it) => it.type !== 'movie').map(plexCard('cs', t('continue'))))
-      : tab === 'cal' ? group(t('comingSoon'), soonCards())
-      : group(t('continue'), deck.map(plexCard('c', t('continue')))) + group(t('whatsNew'), mixNew().map(plexCard('n', t('whatsNew'))));
-    return html || '<div class="mgroup"><h2>' + esc(t(tab === 'cal' ? 'comingSoon' : 'continue')) + '</h2><div class="empty">' + esc(t('nothing')) + '</div></div>';
+    const all = tab === 'movies' ? [['nm', t('newMovies'), d.raMAll.slice(0, 20)], ['cm', t('continue'), deck.filter((it) => it.type === 'movie')]]
+      : tab === 'shows' ? [['ns', t('newEpisodes'), d.raSAll.slice(0, 20)], ['cs', t('continue'), deck.filter((it) => it.type !== 'movie')]]
+      : [['c', t('continue'), deck], ['n', t('whatsNew'), mixNew()]];
+    return all.filter((x) => x[2].length).map((x) => ({ id: x[0], title: x[1], items: x[2] }));
+  };
+  /* Calendar: seven days across from today, the date as each column's headline */
+  let calOff = 0;
+  const calHTML = () => {
+    const base = new Date(); base.setHours(0, 0, 0, 0);
+    const start = base.getTime() + calOff * 86400000;
+    const byDay = [[], [], [], [], [], [], []];
+    radar.shows.filter(calVisible).forEach((sh) => sh.eps.forEach((e) => { const tt = Date.parse(e.airstamp); const k = Math.floor((tt - start) / 86400000); if (tt >= start && k >= 0 && k < 7) byDay[k].push({ s: sh, e: e, t: tt }); }));
+    const cols = byDay.map((list, c) => {
+      list.sort((a, b) => a.t - b.t);
+      const day = new Date(start + c * 86400000), today = calOff === 0 && c === 0;
+      const cards = list.slice(0, 2).map((x, j) => {
+        const th = x.s.plex.thumb, when = x.e.airstamp.length > 10 ? hhmm(new Date(x.t)) : '';
+        const code = 'S' + x.e.season + ' E' + x.e.number;
+        const open = () => (x.s.plex.manual ? manualEpInfo(x.s, x.e) : go(viewDetails, [x.e.ownedKey || x.s.plex.ratingKey]));
+        const o = { eyebrow: [t('comingSoon'), today ? t('today') : day.toLocaleDateString(lang().locale, { weekday: 'long', day: 'numeric', month: 'long' }), when].filter(Boolean).join(' · '), title: x.s.plex.title, art: x.s.plex.art,
+          meta: [code, x.e.name, x.e.owned ? t('inLibrary') : ''].filter(Boolean).join(' · '), desc: x.e.summary || '',
+          play: x.e.owned && x.e.ownedKey ? () => go(viewPlayer, [x.e.ownedKey]) : null, more: open };
+        return '<div class="mscard f" data-col="' + c + '" data-key="cal-' + (calOff + c) + '-' + j + '" data-onfocus="' + A(() => peekInfo(o)) + '" data-act="' + A(open) + '">' +
+          '<span class="cp">' + (th ? '<img loading="lazy" src="' + esc(/^https?:/.test(th) ? th : imgURL(th, 120, 180)) + '" alt="">' : '') + '</span>' +
+          '<span class="ct"><b>' + esc(x.s.plex.title) + '</b><small>' + esc(code + (when ? ' · ' + when : '')) + '</small>' + (x.e.owned ? '<em>' + esc(t('inLibrary').toUpperCase()) + '</em>' : '') + '</span></div>';
+      }).join('');
+      return '<div class="mscol' + (today ? ' today' : '') + '"><div class="msday"><b>' + day.getDate() + '</b><span>' + esc(today ? t('today') : day.toLocaleDateString(lang().locale, { weekday: 'short' })) + '</span></div>' +
+        (cards || '<div class="msnone"></div>') + (list.length > 2 ? '<span class="msmore">+' + (list.length - 2) + '</span>' : '') + '</div>';
+    }).join('');
+    const a = new Date(start), b = new Date(start + 6 * 86400000);
+    const range = a.toLocaleDateString(lang().locale, { day: 'numeric', month: 'long' }) + ' – ' + b.toLocaleDateString(lang().locale, { day: 'numeric', month: 'long' });
+    return '<div class="mswrap"><div class="mshead"><h2>' + esc(t('comingSoon')) + '</h2><span>' + esc(range) + '</span></div><div class="msstrip">' + cols + '</div></div>';
   };
   const TABS = { 'nav-home': 'home', 'nav-movies': 'movies', 'nav-shows': 'shows', 'nav-cal': 'cal' };
   let homeTab = lay === 'minimalrow' ? (current.homeTab || 'home') : 'home';
+  let shelfIdx = lay === 'minimalrow' ? (current.homeShelf || 0) : 0;
+  let shelves = [];
+  const widgetsHTML = () => {
+    if (homeTab === 'cal') return calHTML();
+    shelves = shelvesOf(homeTab);
+    if (!shelves.length) return '<div class="mgroup"><h2>' + esc(t('continue')) + '</h2><div class="empty">' + esc(t('nothing')) + '</div></div>';
+    if (shelfIdx >= shelves.length) shelfIdx = 0;
+    const sh = shelves[shelfIdx];
+    return '<div class="shelves">' + shelves.map((x, i) => '<div class="shelfl' + (i === shelfIdx ? ' on' : '') + '"><i></i><span>' + esc(x.title) + '</span><em>' + x.items.length + '</em></div>').join('') + '</div>' +
+      '<div class="shelfbody"><div class="hrow mposters hide-scroll">' + sh.items.map(plexCard(sh.id, sh.title)).join('') + '</div></div>';
+  };
+  const drawWidgets = () => { const box = $('#mwidgets', viewEl); if (box) { box.classList.toggle('cal', homeTab === 'cal'); box.innerHTML = widgetsHTML(); } };
   /* the word whose rows are showing is the bright one */
   const markTab = () => Object.keys(TABS).forEach((k) => { const b = $('.hometop [data-key="' + k + '"]', viewEl); if (b) b.classList.toggle('on', TABS[k] === homeTab); });
-  const posterRow = lay === 'minimalrow' ? '<div class="mrow" id="mwidgets">' + widgetsHTML(homeTab) + '</div>' : '';
+  const posterRow = lay === 'minimalrow' ? '<div class="mrow' + (homeTab === 'cal' ? ' cal' : '') + '" id="mwidgets">' + widgetsHTML() + '</div>' : '';
   homeFocusHook = lay === 'minimalrow' ? (el) => {
     const scr = $('.screen.lay-minimalrow', viewEl);
     if (!scr) { homeFocusHook = null; return; }
-    if (scr.classList.contains('peeking') && !el.closest('.mposters') && !el.closest('.modal')) { scr.classList.remove('peeking'); syncBackdrop(); }
+    if (scr.classList.contains('peeking') && !el.closest('#mwidgets') && !el.closest('.peekact') && !el.closest('.modal')) { scr.classList.remove('peeking'); syncBackdrop(); }
     /* moving along the bar: each word brings its own rows */
     const tab = TABS[el.dataset.key];
-    const box = $('#mwidgets', viewEl);
-    if (tab && box && tab !== homeTab) { homeTab = tab; current.homeTab = tab; box.innerHTML = widgetsHTML(tab); markTab(); }
+    if (tab && tab !== homeTab) { homeTab = tab; current.homeTab = tab; shelfIdx = 0; current.homeShelf = 0; calOff = 0; drawWidgets(); markTab(); }
   } : null;
+  if (lay === 'minimalrow') keyHandler = (e) => {
+    if (modalOpen() || !focused) return false;
+    /* the list of rows takes the left side, so the buttons above and the bar below are told where the rows are */
+    const firstCard = () => $('#mwidgets .mposters .card, #mwidgets .mscard', viewEl);
+    if (e.key === 'ArrowUp' && focused.closest('.hometop') && firstCard()) { setFocus(firstCard(), true); return true; }
+    if (e.key === 'ArrowDown' && (focused.closest('#spothero') || focused.closest('.peekact')) && firstCard()) { setFocus(firstCard(), true); return true; }
+    if (e.key === 'ArrowUp' && focused.closest('#mwidgets') && (focused.classList.contains('mscard') ? !Array.from(document.querySelectorAll('#mwidgets .mscard[data-col="' + focused.dataset.col + '"]')).indexOf(focused) : shelfIdx === 0)) {
+      const b = $('.peekact .f', viewEl) || $('[data-key="sp-play"]', viewEl); if (b) { setFocus(b, true); return true; }
+    }
+    /* leaving the rows downwards lands on the bar word they belong to, so the rows don't change under you */
+    const toTab = () => { const k = Object.keys(TABS).find((x) => TABS[x] === homeTab); const b = k && $('.hometop [data-key="' + k + '"]', viewEl); if (b) { setFocus(b, true); return true; } return false; };
+    if (e.key === 'ArrowDown' && focused.classList.contains('mscard')) {
+      const col = Array.from(document.querySelectorAll('#mwidgets .mscard[data-col="' + focused.dataset.col + '"]'));
+      if (col.indexOf(focused) === col.length - 1) return toTab();
+    }
+    /* in the posters, Up and Down step through the list of rows; past either end they leave as usual */
+    if (focused.closest('.mposters') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      const n = shelfIdx + (e.key === 'ArrowDown' ? 1 : -1);
+      if (n >= shelves.length) return toTab();
+      if (n < 0) return false;
+      shelfIdx = n; current.homeShelf = n; drawWidgets();
+      const first = $('#mwidgets .mposters .card', viewEl); if (first) setFocus(first, true);
+      return true;
+    }
+    /* in the calendar, moving past the last or first day brings the next or previous week */
+    if (focused.classList.contains('mscard') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      const col = Number(focused.dataset.col), fwd = e.key === 'ArrowRight';
+      const beyond = Array.from(document.querySelectorAll('#mwidgets .mscard')).some((c) => (fwd ? Number(c.dataset.col) > col : Number(c.dataset.col) < col));
+      if (beyond || (!fwd && calOff === 0) || (fwd && calOff >= 28)) return false;
+      calOff += fwd ? 7 : -7; drawWidgets();
+      const cards = Array.from(document.querySelectorAll('#mwidgets .mscard'));
+      const to = fwd ? cards[0] : cards[cards.length - 1];
+      if (to) setFocus(to, true); else { const nb = $('[data-key="nav-cal"]', viewEl); if (nb) setFocus(nb, true); }
+      return true;
+    }
+    return false;
+  };
   /* "Poster wall": what was added lately, films and shows mixed, as one row of posters */
   const wallItems = [];
   if (lay === 'wall') for (let i = 0; i < 12 && wallItems.length < 20; i++) { if (d.raMAll[i]) wallItems.push(d.raMAll[i]); if (d.raSAll[i]) wallItems.push(d.raSAll[i]); }
@@ -2278,7 +2346,7 @@ function drawSpotlight(d, topHTML, extra) {
     ? '<div class="bento n' + nTiles + '"><div class="spottop">' + spotHeroHTML(d) + '</div>' + tileHTML + '<div class="bentolibs">' + libTiles +
       (d.showSec ? tile('bt-cal', t('calendarNav'), t('browse'), () => go(viewCalendar)) : '') +
       ((d.movieSec || d.showSec) ? tile('bt-search', t('search'), t('browse'), () => go(viewLibrary, [{ key: 'all', type: 'all', title: t('searchAllTitle') }, null, { search: true }])) : '') + '</div></div>'
-    : hello + '<div class="spottop' + (upnext ? ' withnext' : '') + '">' + spotHeroHTML(d) + nextHTML + (lay === 'minimalrow' ? '<div class="peekinfo"></div>' : '') + '</div>';
+    : hello + '<div class="spottop' + (upnext ? ' withnext' : '') + '">' + spotHeroHTML(d) + nextHTML + (lay === 'minimalrow' ? '<div class="peekinfo"></div><div class="peekact"></div>' : '') + '</div>';
   render('<div class="screen lay-' + lay + '">' + (fullArt ? '<div class="homebd"><img alt=""><div class="bdfade"></div></div>' : '') + topHTML +
     '<div class="scroll hide-scroll homescroll">' + topBlock +
     (bare ? posterRow :
