@@ -2146,3 +2146,18 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 .lay-minimal .hometop .navbtn.icon svg, .lay-minimalrow .hometop .navbtn.icon svg { position: relative; top: 5px; }
 .lay-minimal .hometop .navbtn.icon .lookicon, .lay-minimalrow .hometop .navbtn.icon .lookicon { top: 6px; }
 .lay-minimal .hometop .userbtn, .lay-minimalrow .hometop .userbtn { top: 1px; }
+
+/* ---------- 0.83: widgets in Minimal with posters, accent buttons everywhere ---------- */
+.mrow { flex-direction: row; gap: 40px; }
+.mgroup { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.mgroup h2 { margin: 0; font-size: 26px; font-weight: var(--w700); line-height: 32px; }
+.mgroup .hrow.mposters { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
+.mgroup .hrow.mposters > .card { position: relative; flex: 0 0 calc((100% - 80px) / 5); }
+.mgroup:only-child .hrow.mposters > .card { flex: 0 0 calc((100% - 180px) / 10); }
+.mgroup .empty { height: 228px; display: flex; align-items: center; color: var(--muted); font-size: 20px; }
+.mposters .card .when { position: absolute; left: 6px; bottom: 6px; padding: 3px 8px; border-radius: 4px; background: rgba(var(--bg-rgb),0.86); color: var(--fg); font-size: 15px; font-weight: var(--w700); white-space: nowrap; }
+/* accent buttons: the main button keeps the accent when selected too, and so do the "you are here" pills */
+#stage[data-btn="accent"] .btn.primary.focus { background: var(--focus); color: var(--on-focus); border-color: var(--focus); box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--fg), var(--shadow); }
+#stage[data-btn="accent"] .navbtn.on, #stage[data-btn="accent"] .tabs .f.on, #stage[data-btn="accent"] .seg .f.on { background: var(--focus); color: var(--on-focus); border-color: var(--focus); }
+#stage[data-btn="accent"] .lay-minimal .hometop .navbtn.on, #stage[data-btn="accent"] .lay-minimalrow .hometop .navbtn.on, #stage[data-btn="accent"] .lay-side .hometop .navbtn.on { background: transparent; color: var(--fg); }
+.peekinfo .eyebrow { margin-top: 0; }

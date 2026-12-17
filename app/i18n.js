@@ -465,3 +465,8 @@ Object.assign(TEXT.sv, {"bgNavy": "Marinblå", "bgUmber": "Umbra", "prePolarBold
 Object.assign(TEXT.cs, {"bgNavy": "Námořní modrá", "bgUmber": "Umbra", "prePolarBold": "Hluboká polární", "preEmberBold": "Hluboký žár", "btnRow": "Tlačítka", "btnStandard": "Standardní", "btnAccent": "Barva akcentu", "btnRowNote": "Barva akcentu vyplní Přehrát a další hlavní tlačítka"});
 Object.assign(TEXT.uk, {"bgNavy": "Темно-синій", "bgUmber": "Умбра", "prePolarBold": "Глибока полярна", "preEmberBold": "Глибокий жар", "btnRow": "Кнопки", "btnStandard": "Стандартні", "btnAccent": "Колір акценту", "btnRowNote": "Колір акценту заповнює «Відтворити» та інші головні кнопки"});
 Object.assign(TEXT.el, {"bgNavy": "Ναυτικό μπλε", "bgUmber": "Ούμπρα", "prePolarBold": "Βαθύ πολικό", "preEmberBold": "Βαθιά θράκα", "btnRow": "Κουμπιά", "btnStandard": "Τυπικά", "btnAccent": "Χρώμα έμφασης", "btnRowNote": "Το χρώμα έμφασης γεμίζει την Αναπαραγωγή και τα άλλα κύρια κουμπιά"});
+Object.assign(TEXT.en, {"whatsNew": "What's new", "newMovies": "New movies", "newEpisodes": "New episodes", "comingSoon": "Coming soon"});
+Object.assign(TEXT.sv, {"whatsNew": "Nytt", "newMovies": "Nya filmer", "newEpisodes": "Nya avsnitt", "comingSoon": "Kommer snart"});
+Object.assign(TEXT.cs, {"whatsNew": "Novinky", "newMovies": "Nové filmy", "newEpisodes": "Nové epizody", "comingSoon": "Již brzy"});
+Object.assign(TEXT.uk, {"whatsNew": "Новинки", "newMovies": "Нові фільми", "newEpisodes": "Нові серії", "comingSoon": "Незабаром"});
+Object.assign(TEXT.el, {"whatsNew": "Τι νέο υπάρχει", "newMovies": "Νέες ταινίες", "newEpisodes": "Νέα επεισόδια", "comingSoon": "Έρχονται σύντομα"});
