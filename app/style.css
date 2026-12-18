@@ -2212,3 +2212,5 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 .shelves { gap: 2px; }
 .shelfl { height: 42px; font-size: 21px; }
 .shelfl.on, .shelfl.focus { font-size: 27px; }
+/* empty days can be stood on too, so Left and Right move one day at a time */
+.msnone.focus { border: 3px solid var(--focus); }

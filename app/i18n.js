@@ -475,3 +475,8 @@ Object.assign(TEXT.sv, {"shForYou": "För dig", "shTonight": "Hinns med i kväll
 Object.assign(TEXT.cs, {"shForYou": "Pro vás", "shTonight": "Stihnete dnes večer", "shTop": "Nejlépe hodnocené", "shWatchlist": "Seznam ke zhlédnutí", "shFinish": "Téměř dokoukáno", "shNotStarted": "Ještě nezačato", "shActor": "Hraje {n}"});
 Object.assign(TEXT.uk, {"shForYou": "Для вас", "shTonight": "Встигнете сьогодні", "shTop": "Найвищий рейтинг", "shWatchlist": "Список перегляду", "shFinish": "Майже завершені", "shNotStarted": "Ще не розпочато", "shActor": "З {n}"});
 Object.assign(TEXT.el, {"shForYou": "Για εσάς", "shTonight": "Χωράει απόψε", "shTop": "Κορυφαίες βαθμολογίες", "shWatchlist": "Λίστα παρακολούθησης", "shFinish": "Σχεδόν ολοκληρωμένα", "shNotStarted": "Δεν έχουν ξεκινήσει", "shActor": "Με {n}"});
+Object.assign(TEXT.en, {"fullCalendar": "Full calendar"});
+Object.assign(TEXT.sv, {"fullCalendar": "Hela kalendern"});
+Object.assign(TEXT.cs, {"fullCalendar": "Celý kalendář"});
+Object.assign(TEXT.uk, {"fullCalendar": "Повний календар"});
+Object.assign(TEXT.el, {"fullCalendar": "Πλήρες ημερολόγιο"});
