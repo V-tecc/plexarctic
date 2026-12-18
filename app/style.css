@@ -2201,3 +2201,10 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 .mscard.focus { transform: scale(1.04); box-shadow: 0 0 0 3px var(--focus), var(--shadow); position: relative; z-index: 2; }
 .msnone { height: 88px; border-radius: 6px; border: 1px dashed var(--line); }
 .msmore { padding-left: 8px; font-size: 16px; font-weight: var(--w600); color: var(--muted); }
+/* the list of rows starts level with the top of the posters, and can be stepped onto */
+.mrow:not(.cal) { align-items: flex-start; }
+.shelves { padding-top: 8px; }
+.shelfl { cursor: pointer; }
+.shelfl.focus span { color: var(--focus); }
+.shelfl.focus { font-size: 30px; font-weight: var(--w700); }
+.shelfl.focus i { background: var(--focus); }
