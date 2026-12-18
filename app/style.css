@@ -2208,3 +2208,7 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 .shelfl.focus span { color: var(--focus); }
 .shelfl.focus { font-size: 30px; font-weight: var(--w700); }
 .shelfl.focus i { background: var(--focus); }
+/* up to five rows in the list: a little tighter so they stay within the height of the posters */
+.shelves { gap: 2px; }
+.shelfl { height: 42px; font-size: 21px; }
+.shelfl.on, .shelfl.focus { font-size: 27px; }

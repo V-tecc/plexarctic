@@ -470,3 +470,8 @@ Object.assign(TEXT.sv, {"whatsNew": "Nytt", "newMovies": "Nya filmer", "newEpiso
 Object.assign(TEXT.cs, {"whatsNew": "Novinky", "newMovies": "Nové filmy", "newEpisodes": "Nové epizody", "comingSoon": "Již brzy"});
 Object.assign(TEXT.uk, {"whatsNew": "Новинки", "newMovies": "Нові фільми", "newEpisodes": "Нові серії", "comingSoon": "Незабаром"});
 Object.assign(TEXT.el, {"whatsNew": "Τι νέο υπάρχει", "newMovies": "Νέες ταινίες", "newEpisodes": "Νέα επεισόδια", "comingSoon": "Έρχονται σύντομα"});
+Object.assign(TEXT.en, {"shForYou": "For you", "shTonight": "Fits tonight", "shTop": "Top rated", "shWatchlist": "Watchlist", "shFinish": "Almost finished", "shNotStarted": "Not started yet", "shActor": "With {n}"});
+Object.assign(TEXT.sv, {"shForYou": "För dig", "shTonight": "Hinns med i kväll", "shTop": "Högst betyg", "shWatchlist": "Bevakningslista", "shFinish": "Nästan klara", "shNotStarted": "Inte påbörjade", "shActor": "Med {n}"});
+Object.assign(TEXT.cs, {"shForYou": "Pro vás", "shTonight": "Stihnete dnes večer", "shTop": "Nejlépe hodnocené", "shWatchlist": "Seznam ke zhlédnutí", "shFinish": "Téměř dokoukáno", "shNotStarted": "Ještě nezačato", "shActor": "Hraje {n}"});
+Object.assign(TEXT.uk, {"shForYou": "Для вас", "shTonight": "Встигнете сьогодні", "shTop": "Найвищий рейтинг", "shWatchlist": "Список перегляду", "shFinish": "Майже завершені", "shNotStarted": "Ще не розпочато", "shActor": "З {n}"});
+Object.assign(TEXT.el, {"shForYou": "Για εσάς", "shTonight": "Χωράει απόψε", "shTop": "Κορυφαίες βαθμολογίες", "shWatchlist": "Λίστα παρακολούθησης", "shFinish": "Σχεδόν ολοκληρωμένα", "shNotStarted": "Δεν έχουν ξεκινήσει", "shActor": "Με {n}"});
