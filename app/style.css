@@ -2227,3 +2227,9 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 .shelfl.on, .shelfl.focus { font-size: 27px; }
 /* empty days can be stood on too, so Left and Right move one day at a time */
 .msnone.focus { border: 3px solid var(--focus); }
+/* the trail at the top of a film, show or episode page: Home › library */
+.crumbs { display: flex; align-items: center; gap: 4px; }
+.crumbs button.crumb { align-self: center; }
+.crumbs .crumbsep + button.crumb { margin-left: 6px; }
+.crumbsep { display: inline-flex; color: var(--faint); }
+.crumbsep svg { width: 16px; height: 16px; }
