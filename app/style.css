@@ -1935,6 +1935,18 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 #stage[data-theme="dark"][data-bg="navy"] { --bg: #0C1830; --surface: #152444; --img: #1E3157; --chip: #1B2D50; --line: #2A4170; --line2: #36508A; --line3: #1B2D50; --bg-rgb: 12,24,48; --surface-rgb: 21,36,68; --panel-rgb: 16,30,58; }
 #stage[data-bg="umber"] { --bg: #F7EFE4; --surface: #FFFCF7; --img: #E8DAC6; --chip: #F0E4D3; --line: #E2D3BD; --line2: #D6C4AA; --line3: #F0E4D3; --bg-rgb: 247,239,228; --surface-rgb: 255,252,247; --panel-rgb: 251,246,238; }
 #stage[data-theme="dark"][data-bg="umber"] { --bg: #21150C; --surface: #312013; --img: #40291A; --chip: #3B2717; --line: #553A22; --line2: #68482B; --line3: #3B2717; --bg-rgb: 33,21,12; --surface-rgb: 49,32,19; --panel-rgb: 41,26,15; }
+#stage[data-bg="pine"] { --bg: #E9F5EC; --surface: #FBFEFC; --img: #D2E6D8; --chip: #DDEEE2; --line: #C8DFCF; --line2: #B8D3C1; --line3: #DDEEE2; --bg-rgb: 233,245,236; --surface-rgb: 251,254,252; --panel-rgb: 242,250,244; }
+#stage[data-theme="dark"][data-bg="pine"] { --bg: #0D2016; --surface: #163021; --img: #1F3F2C; --chip: #1B3826; --line: #2A5239; --line2: #356648; --line3: #1B3826; --bg-rgb: 13,32,22; --surface-rgb: 22,48,33; --panel-rgb: 17,40,27; }
+#stage:not([data-theme="dark"])[data-bg="pine"] { background: linear-gradient(180deg, var(--bg) 0%, var(--chip) 100%); }
+#stage[data-bg="grape"] { --bg: #F1ECFA; --surface: #FDFBFF; --img: #DED4F0; --chip: #E7DFF5; --line: #D5CAEA; --line2: #C6B8E0; --line3: #E7DFF5; --bg-rgb: 241,236,250; --surface-rgb: 253,251,255; --panel-rgb: 247,243,252; }
+#stage[data-theme="dark"][data-bg="grape"] { --bg: #1B1230; --surface: #291B47; --img: #35245A; --chip: #302052; --line: #44306F; --line2: #553D88; --line3: #302052; --bg-rgb: 27,18,48; --surface-rgb: 41,27,71; --panel-rgb: 34,22,59; }
+#stage:not([data-theme="dark"])[data-bg="grape"] { background: linear-gradient(180deg, var(--bg) 0%, var(--chip) 100%); }
+#stage[data-bg="wine"] { --bg: #FAECEE; --surface: #FFFBFB; --img: #F0D5D9; --chip: #F5DFE2; --line: #EBCBD0; --line2: #E0BAC1; --line3: #F5DFE2; --bg-rgb: 250,236,238; --surface-rgb: 255,251,251; --panel-rgb: 252,243,244; }
+#stage[data-theme="dark"][data-bg="wine"] { --bg: #260D14; --surface: #3A1520; --img: #4A1D2A; --chip: #431926; --line: #5E2535; --line2: #752F43; --line3: #431926; --bg-rgb: 38,13,20; --surface-rgb: 58,21,32; --panel-rgb: 48,17,26; }
+#stage:not([data-theme="dark"])[data-bg="wine"] { background: linear-gradient(180deg, var(--bg) 0%, var(--chip) 100%); }
+#stage[data-bg="teal"] { --bg: #E6F4F6; --surface: #FAFEFF; --img: #CDE4E8; --chip: #D9ECEF; --line: #C3DDE2; --line2: #B2D0D6; --line3: #D9ECEF; --bg-rgb: 230,244,246; --surface-rgb: 250,254,255; --panel-rgb: 240,249,250; }
+#stage[data-theme="dark"][data-bg="teal"] { --bg: #08222A; --surface: #10333D; --img: #18434F; --chip: #153B46; --line: #215563; --line2: #2A6978; --line3: #153B46; --bg-rgb: 8,34,42; --surface-rgb: 16,51,61; --panel-rgb: 12,42,51; }
+#stage:not([data-theme="dark"])[data-bg="teal"] { background: linear-gradient(180deg, var(--bg) 0%, var(--chip) 100%); }
 #stage:not([data-theme="dark"])[data-bg="navy"], #stage:not([data-theme="dark"])[data-bg="umber"] { background: linear-gradient(180deg, var(--bg) 0%, var(--chip) 100%); }
 /* the colour squares for backgrounds and presets */
 .bgsw { display: inline-flex; gap: 3px; margin-right: 10px; vertical-align: middle; }
@@ -2040,7 +2052,8 @@ button.crumb.focus { background: var(--surface); color: var(--fg); transform: sc
 .peekinfo h2 { margin: 0; font-size: 84px; font-weight: var(--w800); line-height: 1; letter-spacing: calc(-0.025em * var(--tight, 1)); }
 .peekinfo .smeta { font-size: 24px; color: var(--text3); }
 .screen.peeking .peekinfo { display: flex; }
-.screen.peeking #spothero .spotin { visibility: hidden; }
+/* hidden, and out of the way of the arrows: Left and Right must only find the buttons that are on screen */
+.screen.peeking #spothero .spotin { display: none; }
 .mrow { flex: 0 0 auto; margin-top: 18px; margin-bottom: 14px; padding-left: 24px; display: flex; flex-direction: column; gap: 0; }
 .mrow h2 { margin: 0; font-size: 26px; font-weight: var(--w700); line-height: 32px; }
 .hrow.mposters { margin-top: 0; gap: 20px; }

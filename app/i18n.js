@@ -480,3 +480,8 @@ Object.assign(TEXT.sv, {"fullCalendar": "Hela kalendern"});
 Object.assign(TEXT.cs, {"fullCalendar": "Celý kalendář"});
 Object.assign(TEXT.uk, {"fullCalendar": "Повний календар"});
 Object.assign(TEXT.el, {"fullCalendar": "Πλήρες ημερολόγιο"});
+Object.assign(TEXT.en, {"bgPine": "Pine", "bgGrape": "Grape", "bgWine": "Wine", "bgTeal": "Teal", "preForestBold": "Deep forest", "preVioletBold": "Deep violet", "preCrimsonBold": "Deep crimson", "preLagoonBold": "Deep lagoon"});
+Object.assign(TEXT.sv, {"bgPine": "Tall", "bgGrape": "Druva", "bgWine": "Vinröd", "bgTeal": "Blågrön", "preForestBold": "Djup skog", "preVioletBold": "Djup violett", "preCrimsonBold": "Djup karmin", "preLagoonBold": "Djup lagun"});
+Object.assign(TEXT.cs, {"bgPine": "Borovice", "bgGrape": "Hrozen", "bgWine": "Vínová", "bgTeal": "Modrozelená", "preForestBold": "Hluboký les", "preVioletBold": "Hluboká fialová", "preCrimsonBold": "Hluboký karmín", "preLagoonBold": "Hluboká laguna"});
+Object.assign(TEXT.uk, {"bgPine": "Сосна", "bgGrape": "Виноград", "bgWine": "Винний", "bgTeal": "Бірюзовий", "preForestBold": "Глибокий ліс", "preVioletBold": "Глибокий фіолет", "preCrimsonBold": "Глибокий багрянець", "preLagoonBold": "Глибока лагуна"});
+Object.assign(TEXT.el, {"bgPine": "Πεύκο", "bgGrape": "Σταφύλι", "bgWine": "Κρασί", "bgTeal": "Πετρόλ", "preForestBold": "Βαθύ δάσος", "preVioletBold": "Βαθύ βιολετί", "preCrimsonBold": "Βαθύ βυσσινί", "preLagoonBold": "Βαθιά λιμνοθάλασσα"});
